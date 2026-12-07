@@ -8,6 +8,17 @@ const nextConfig = {
         destination: 'https://g.page/r/CbHZ1EYRhAzlEBM/review',
         permanent: false,
       },
+      // Gamle adresser fra den tidligere hjemmeside (Search Console: 404)
+      {
+        source: '/index.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/foto',
+        destination: '/om',
+        permanent: true,
+      },
     ]
   },
 };
