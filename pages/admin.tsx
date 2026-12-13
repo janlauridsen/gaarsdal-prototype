@@ -56,6 +56,18 @@ function formatDate(iso: string): string {
   catch { return iso }
 }
 function shortId(id: string) { return id.slice(-8) }
+// Kilde: referrer først; mangler den ("direkte"), bruges utm_source (fx ChatGPT, som åbner links uden referrer).
+function sourceOf(h: { referrer_source?: string; utm_source?: string }): string {
+  const ref = h.referrer_source || "ukendt"
+  if (ref !== "direkte" || !h.utm_source) return ref
+  const u = h.utm_source.toLowerCase()
+  if (u.includes("chatgpt") || u.includes("openai")) return "chatgpt"
+  if (u.includes("perplexity")) return "perplexity"
+  if (u.includes("claude")) return "claude"
+  if (u.includes("copilot")) return "copilot"
+  if (u.includes("gemini")) return "gemini"
+  return `utm: ${u}`
+}
 function countUserTurns(turns: RawTurn[]) { return turns.filter(t => t.input_type === "FREE_TEXT" && t.user_input?.trim()).length }
 function getFirstUserMessage(turns: RawTurn[]) { return turns.find(t => t.input_type === "FREE_TEXT" && t.user_input?.trim())?.user_input?.slice(0, 80) ?? "—" }
 function getLastNode(turns: RawTurn[]) { return turns[turns.length - 1]?.node_id ?? "—" }
@@ -710,7 +722,7 @@ export default function AdminPage() {
               byPath[h.path] = (byPath[h.path] ?? 0) + 1
               const cityKey = h.postal ? `${h.city} (${h.postal})` : h.city
               byCity[cityKey] = (byCity[cityKey] ?? 0) + 1
-              const src = h.referrer_source || "ukendt"
+              const src = sourceOf(h)
               bySource[src] = (bySource[src] ?? 0) + 1
               if (h.utm_source) {
                 const u = `${h.utm_source}${h.utm_medium ? " / " + h.utm_medium : ""}${h.utm_campaign ? " / " + h.utm_campaign : ""}`
@@ -929,7 +941,7 @@ export default function AdminPage() {
                     <div style={{ display:"flex", flexDirection:"column", gap:"12px" }}>
                       {journeys.map(j => {
                         const first = j.hits[0]
-                        const src = first.referrer_source || "ukendt"
+                        const src = sourceOf(first)
                         const when = first.ts.slice(0,16).replace("T", " ")
                         const cityLabel = first.postal ? `${first.city} (${first.postal})` : first.city
                         return (
