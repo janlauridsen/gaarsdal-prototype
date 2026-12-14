@@ -2,6 +2,7 @@ import Head from "next/head"
 import Link from "next/link"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import SamtaleNuKnap from "../components/SamtaleNuKnap"
 
 export default function IbsSpaendingerPage() {
   return (
@@ -66,6 +67,7 @@ export default function IbsSpaendingerPage() {
               <a href="tel:+4542807474" style={{ fontSize: "14px", color: "#5A7049", textDecoration: "none", fontWeight: 500, padding: "8px 0" }}>
                 Ring +45 42 80 74 74
               </a>
+              <SamtaleNuKnap />
             </div>
           </div>
         </section>
