@@ -14,8 +14,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
   if (req.method !== "POST") return res.status(405).end()
 
-  const { name, phone, topic, notAcute, website } = (req.body || {}) as {
-    name?: string; phone?: string; topic?: string; notAcute?: boolean; website?: string
+  const { name, phone, topic, notAcute, website, preferPhone } = (req.body || {}) as {
+    name?: string; phone?: string; topic?: string; notAcute?: boolean; website?: string; preferPhone?: boolean
   }
 
   // Honeypot
@@ -47,6 +47,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     name: name.trim().slice(0, 80),
     phone: phone.trim().slice(0, 30),
     topic: (topic || "").trim().slice(0, 300),
+    preferPhone: Boolean(preferPhone),
     status: "pending",
     createdAt: Date.now(),
   }
