@@ -8,6 +8,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import { fetchSamtaleAvailable } from "../components/SamtaleNuKnap"
 
 type Phase = "loading" | "unavailable" | "form" | "sending" | "waiting" | "accepted" | "declined" | "timeout"
 
@@ -31,11 +32,20 @@ export default function SamtaleNu() {
   const [title, setTitle] = useState(BASE_TITLE)
 
   useEffect(() => {
-    fetch("/api/samtale/request")
-      .then(r => r.json())
-      .then(d => setPhase(d.available ? "form" : "unavailable"))
-      .catch(() => setPhase("unavailable"))
+    fetchSamtaleAvailable().then(a => setPhase(a ? "form" : "unavailable"))
   }, [])
+
+  // Står siden åben, mens Jan ikke er online: tjek igen hvert 20. sek. (kun synlig fane)
+  useEffect(() => {
+    if (phase !== "unavailable") return
+    const check = () => {
+      if (document.visibilityState !== "visible") return
+      fetchSamtaleAvailable().then(a => { if (a) setPhase("form") })
+    }
+    const t = setInterval(check, 20_000)
+    document.addEventListener("visibilitychange", check)
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", check) }
+  }, [phase])
 
   useEffect(() => {
     if (phase !== "waiting" || !id) return
@@ -107,7 +117,7 @@ export default function SamtaleNu() {
 
         {phase === "unavailable" && (
           <div style={box}>
-            <p style={{ margin: "0 0 12px" }}>Jan er ikke tilgængelig til en samtale lige nu.</p>
+            <p style={{ margin: "0 0 12px" }}>Jan er ikke tilgængelig til en samtale lige nu. Lad siden stå åben – den opdaterer sig selv, når Jan kommer online.</p>
             <Link href="/kontakt" style={{ color: "#5A7049", fontWeight: 500 }}>Skriv til Jan eller book en tid →</Link>
           </div>
         )}
