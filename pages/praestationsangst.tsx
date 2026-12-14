@@ -8,10 +8,10 @@ export default function PraestationsangstPage() {
     <>
       <Header />
       <Head>
-        <title>Præstationsangst og eksamensangst | Gaarsdal</title>
-        <meta name="description" content="Præstationsangst og eksamensangst. Du ved hvad du kan, men kroppen blokerer. Hypnoterapi arbejder med reaktionen, ikke pensummet. Jan Gaarsdal, Birkerød." />
+        <title>Præstationsangst: køreprøve, eksamen og jobsamtale | Gaarsdal</title>
+        <meta name="description" content="Angst til køreprøve, eksamen eller jobsamtale? Du ved hvad du kan, men kroppen blokerer. Hypnoterapi arbejder med reaktionen. Over 30 med køreprøveangst henvist af kørelærer. Jan Gaarsdal, Birkerød." />
         <link rel="canonical" href="https://gaarsdal.net/praestationsangst" />
-        <meta property="og:title" content="Præstationsangst og eksamensangst | Gaarsdal Birkerød" />
+        <meta property="og:title" content="Præstationsangst: køreprøve, eksamen og jobsamtale | Gaarsdal Birkerød" />
         <meta property="og:description" content="Du har forberedt dig. Og alligevel blokerer du. Præstationsangst sidder ikke i pensummet, det sidder i nervesystemet." />
         <meta property="og:image" content="https://gaarsdal.net/og-jan-gaarsdal.jpg" />
         <meta property="og:url" content="https://gaarsdal.net/praestationsangst" />
@@ -23,8 +23,8 @@ export default function PraestationsangstPage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "MedicalWebPage",
-              name: "Præstationsangst og eksamensangst, hypnoterapi",
-              description: "Hypnoterapi til præstationsangst og eksamensangst i Birkerød.",
+              name: "Præstationsangst ved køreprøve, eksamen og jobsamtale, hypnoterapi",
+              description: "Hypnoterapi til præstationsangst ved køreprøve, eksamen og jobsamtale i Birkerød.",
               url: "https://gaarsdal.net/praestationsangst",
               provider: {
                 "@type": "Person",
@@ -37,7 +37,7 @@ export default function PraestationsangstPage() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod præstationsangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Hypnoterapi ændrer den fysiologiske stressrespons i præstationssituationen, så nervesystemet aktiverer ro og fokus i stedet for panik. Resultater kommer ofte hurtigt ved situationsbestemt præstationsangst.\"}}, {\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod eksamensangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Eksamensangst er en stressrespons hvor adgangen til det man ved blokeres. Hypnoterapi træner nervesystemet til at forblive roligt og fokuseret i prøvesituationen, så du kan præstere efter dit faktiske niveau.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor lang tid før min eksamen skal jeg starte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Helst nogle uger før, så der er tid til at arbejde med reaktionen. Men selv få sessioner tæt på en eksamen kan have effekt. Kontakt Jan i god tid hvis muligt.\"}}, {\"@type\": \"Question\", \"name\": \"Hjælper hypnose mod køreprøveangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Jan har arbejdet med over 25 med køreprøveangst, henvist af den samme kørelærer, som fortæller at de består. De fleste har kun brug for én session.\"}}]}" }}
+          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod præstationsangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Hypnoterapi ændrer den fysiologiske stressrespons i præstationssituationen, så nervesystemet aktiverer ro og fokus i stedet for panik. Resultater kommer ofte hurtigt ved situationsbestemt præstationsangst.\"}}, {\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod eksamensangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Eksamensangst er en stressrespons hvor adgangen til det man ved blokeres. Hypnoterapi træner nervesystemet til at forblive roligt og fokuseret i prøvesituationen, så du kan præstere efter dit faktiske niveau.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor lang tid før min eksamen skal jeg starte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Helst nogle uger før, så der er tid til at arbejde med reaktionen. Men selv få sessioner tæt på en eksamen kan have effekt. Kontakt Jan i god tid hvis muligt.\"}}, {\"@type\": \"Question\", \"name\": \"Hjælper hypnose mod køreprøveangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Jan har arbejdet med over 30 med køreprøveangst, henvist af den samme kørelærer, som fortæller at de består. De fleste har kun brug for én session.\"}}]}" }}
         />
       </Head>
 
@@ -54,6 +54,26 @@ export default function PraestationsangstPage() {
           <p style={{ fontSize: "17px", lineHeight: 1.7, color: "#4A463F", maxWidth: "700px" }}>
             Det er ikke et spørgsmål om forberedelse eller intelligens. Det er et nervesystem, der reagerer forkert på det rette tidspunkt.
           </p>
+          <p style={{ fontSize: "15px", color: "#4A463F", marginTop: "20px", marginBottom: 0 }}>
+            Gå til:{" "}
+            <a href="#koreprove" style={{ color: "#5A7049" }}>Køreprøve</a>{" · "}
+            <a href="#eksamen" style={{ color: "#5A7049" }}>Eksamen</a>{" · "}
+            <a href="#jobsamtale" style={{ color: "#5A7049" }}>Jobsamtale</a>
+          </p>
+          {/* CTA tidligt - synlig på mobil uden scroll */}
+          <div style={{ marginTop: "20px", padding: "12px 16px", background: "#E8EBE2", borderRadius: "6px", display: "inline-block" }}>
+            <p style={{ fontSize: "14px", fontWeight: 500, color: "#2C2A28", margin: "0 0 8px", lineHeight: 1.7 }}>
+              🎯 Gratis forsamtale, 30 minutter, telefon eller fysisk
+            </p>
+            <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+              <Link href="/kontakt" style={{ fontSize: "14px", color: "#fff", background: "#627A52", textDecoration: "none", fontWeight: 500, padding: "8px 16px", borderRadius: "4px" }}>
+                Book forsamtale →
+              </Link>
+              <a href="tel:+4542807474" style={{ fontSize: "14px", color: "#5A7049", textDecoration: "none", fontWeight: 500, padding: "8px 0" }}>
+                Ring +45 42 80 74 74
+              </a>
+            </div>
+          </div>
         </section>
 
         {/* HVAD DER SKER */}
@@ -100,7 +120,7 @@ export default function PraestationsangstPage() {
         {/* CITAT - KØREPRØVE */}
         <section style={{ marginBottom: "60px", padding: "32px", background: "#fff", borderRadius: "10px", border: "1px solid #E3DFD5", borderLeft: "4px solid #5A7049" }}>
           <p style={{ fontSize: "18px", lineHeight: 1.7, color: "#2C2A28", marginBottom: "16px", fontStyle: "italic" }}>
-            "Jeg har arbejdet med over 25 med køreprøveangst, henvist af den samme kørelærer. Han fortæller mig, at de består. De fleste har kun brug for én session."
+            "Jeg har arbejdet med over 30 med køreprøveangst, henvist af den samme kørelærer. Han fortæller mig, at de består. De fleste har kun brug for én session."
           </p>
           <p style={{ fontSize: "14px", color: "#6B675F", fontWeight: 500, lineHeight: 1.7 }}>Jan Gaarsdal, hypnoterapeut</p>
         </section>
@@ -146,13 +166,17 @@ export default function PraestationsangstPage() {
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "6px" }}>Blokering når det gælder</h3>
               <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7, margin: 0 }}>Til daglig kan du det hele, men i eksamen, til præsentationen eller jobsamtalen forsvinder det. Hjernen går i alarm, og adgangen til det, du ved, lukker. Bagefter kommer det hele tilbage.</p>
             </div>
-            <div>
+            <div id="eksamen" style={{ scrollMarginTop: "110px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "6px" }}>Eksamens- og prøveangst</h3>
               <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7, margin: 0 }}>Måneders forberedelse, og så blackout i selve situationen. Eller søvnløse nætter og mavepine op til. Eksamensangst rammer ofte de dygtige og samvittighedsfulde, fordi de har mest på spil i egne øjne.</p>
             </div>
-            <div>
+            <div id="koreprove" style={{ scrollMarginTop: "110px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "6px" }}>Køreprøveangst</h3>
               <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7, margin: 0 }}>Du kan køre fint i timerne, men til prøven tager nerverne over. Presset, den vurderende eksaminator og frygten for at dumpe skaber præcis den blokering, der får dig til at fejle. Et af de områder, hvor hypnose ofte virker hurtigt.</p>
+            </div>
+            <div id="jobsamtale" style={{ scrollMarginTop: "110px" }}>
+              <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "6px" }}>Jobsamtaler og præsentationer</h3>
+              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7, margin: 0 }}>Du er kvalificeret og har forberedt dig, men i samtalen bliver stemmen usikker, hjertet hamrer, og svarene kommer ikke, som du havde tænkt dem. Det er den samme alarmreaktion som til eksamen, blot med en arbejdsgiver eller et publikum som bedømmer. Hypnoterapi arbejder med, at ro og overblik er tilgængelige i selve situationen.</p>
             </div>
             <div>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "6px" }}>Værd koblet til præstation</h3>
@@ -207,7 +231,7 @@ export default function PraestationsangstPage() {
             </div>
             <div style={{ borderBottom: "1px solid #E3DFD5", paddingBottom: "16px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px", color: "#2C2A28" }}>Hjælper hypnose mod køreprøveangst?</h3>
-              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Ja. Jan har arbejdet med over 25 med køreprøveangst, henvist af den samme kørelærer, som fortæller at de består. De fleste har kun brug for én session.</p>
+              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Ja. Jan har arbejdet med over 30 med køreprøveangst, henvist af den samme kørelærer, som fortæller at de består. De fleste har kun brug for én session.</p>
             </div>
           </div>
         </section>
