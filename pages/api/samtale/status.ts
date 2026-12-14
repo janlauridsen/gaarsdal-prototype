@@ -17,6 +17,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   res.setHeader("Cache-Control", "no-store")
   return res.status(200).json({
     status: r.status,
-    meetUrl: r.status === "accepted" ? process.env.SAMTALE_MEET_URL || null : null,
+    preferPhone: Boolean(r.preferPhone),
+    meetUrl: r.status === "accepted" && !r.preferPhone ? process.env.SAMTALE_MEET_URL || null : null,
   })
 }
