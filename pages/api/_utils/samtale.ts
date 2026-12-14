@@ -18,6 +18,7 @@ export interface SamtaleRequest {
   name: string
   phone: string
   topic: string
+  preferPhone?: boolean
   status: SamtaleStatus
   createdAt: number
   decidedAt?: number
