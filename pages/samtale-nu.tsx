@@ -30,17 +30,22 @@ export default function SamtaleNu() {
   const [id, setId] = useState<string | null>(null)
   const [meetUrl, setMeetUrl] = useState<string | null>(null)
   const [title, setTitle] = useState(BASE_TITLE)
+  const [wentOffline, setWentOffline] = useState(false)
 
   useEffect(() => {
     fetchSamtaleAvailable().then(a => setPhase(a ? "form" : "unavailable"))
   }, [])
 
-  // Står siden åben, mens Jan ikke er online: tjek igen hvert 20. sek. (kun synlig fane)
+  // Løbende status, mens siden står åben (hvert 20. sek., kun synlig fane):
+  // offline -> formular når Jan kommer online; formular -> markér offline uden at slette input
   useEffect(() => {
-    if (phase !== "unavailable") return
+    if (phase !== "unavailable" && phase !== "form") return
     const check = () => {
       if (document.visibilityState !== "visible") return
-      fetchSamtaleAvailable().then(a => { if (a) setPhase("form") })
+      fetchSamtaleAvailable().then(a => {
+        if (phase === "unavailable" && a) setPhase("form")
+        if (phase === "form") setWentOffline(!a)
+      })
     }
     const t = setInterval(check, 20_000)
     document.addEventListener("visibilitychange", check)
@@ -83,7 +88,7 @@ export default function SamtaleNu() {
     }
   }
 
-  const online = phase === "form" || phase === "sending" || phase === "waiting" || phase === "accepted"
+  const online = (phase === "form" && !wentOffline) || phase === "sending" || phase === "waiting" || phase === "accepted"
 
   return (
     <>
@@ -125,7 +130,7 @@ export default function SamtaleNu() {
         {(phase === "form" || phase === "sending") && (
           <>
             {/* SÅDAN FOREGÅR DET */}
-            <ol style={{ fontSize: "16px", color: "#4A463F", paddingLeft: "22px", marginBottom: "24px" }}>
+            <ol style={{ fontSize: "16px", color: "#4A463F", paddingLeft: "22px", marginBottom: "24px", listStyleType: "decimal" }}>
               <li>Du sender en forespørgsel herunder.</li>
               <li>Jan svarer normalt inden for få minutter – bliv på siden.</li>
               <li>Du får et link til en videosamtale i Google Meet. På computer kræver det ingen app. Vil du hellere tale i telefon, ringer Jan dig op.</li>
@@ -149,9 +154,16 @@ export default function SamtaleNu() {
                 <span>Jeg bekræfter, at det ikke er akut. Ved akut psykisk krise: ring 1813 eller 112.</span>
               </label>
               {error && <p style={{ color: "#A33", margin: "0 0 12px" }}>{error}</p>}
-              <button type="submit" style={btn} disabled={phase === "sending"}>
-                {phase === "sending" ? "Sender…" : "Bed om samtale nu"}
-              </button>
+              {wentOffline ? (
+                <p style={{ margin: 0 }}>
+                  Jan er gået offline. Siden åbner igen, når han er tilbage – eller{" "}
+                  <Link href="/kontakt" style={{ color: "#5A7049", fontWeight: 500 }}>skriv til Jan</Link>.
+                </p>
+              ) : (
+                <button type="submit" style={btn} disabled={phase === "sending"}>
+                  {phase === "sending" ? "Sender…" : "Bed om samtale nu"}
+                </button>
+              )}
             </form>
           </>
         )}
