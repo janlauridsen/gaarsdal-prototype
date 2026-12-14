@@ -5,7 +5,7 @@
 import Head from "next/head"
 import { useCallback, useEffect, useState } from "react"
 
-interface Req { id: string; name: string; phone: string; topic: string; status: string; createdAt: number }
+interface Req { id: string; name: string; phone: string; topic: string; preferPhone?: boolean; status: string; createdAt: number }
 
 const fmt = (ms: number) => new Date(ms).toLocaleString("da-DK", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })
 
@@ -78,7 +78,7 @@ export default function AdminSamtale() {
       {pending.length === 0 && <p style={{ color: "#6B675F" }}>Ingen forespørgsler.</p>}
       {pending.map(r => (
         <div key={r.id} style={{ border: "1px solid #E3DFD5", borderRadius: "8px", padding: "14px", marginBottom: "12px" }}>
-          <div><strong>{r.name}</strong> · {r.phone} · {fmt(r.createdAt)}</div>
+          <div><strong>{r.name}</strong> · {r.phone} · {fmt(r.createdAt)}{r.preferPhone && <span style={{ marginLeft: "8px", background: "#FFF3D6", padding: "2px 8px", borderRadius: "10px", fontSize: "13px" }}>📞 Ring op</span>}</div>
           {r.topic && <div style={{ color: "#4A463F", margin: "6px 0" }}>{r.topic}</div>}
           <div style={{ display: "flex", gap: "10px", marginTop: "8px" }}>
             <button style={b("#627A52")} onClick={() => act({ action: "accept", id: r.id })}>Accepter</button>
@@ -90,7 +90,7 @@ export default function AdminSamtale() {
       <h2 style={{ fontSize: "17px", marginTop: "28px" }}>Seneste</h2>
       {done.map(r => (
         <div key={r.id} style={{ fontSize: "14px", color: "#4A463F", padding: "6px 0", borderBottom: "1px solid #EEE" }}>
-          {fmt(r.createdAt)} · {r.name} · {r.phone} · <em>{r.status}</em>
+          {fmt(r.createdAt)} · {r.name} · {r.phone}{r.preferPhone ? " · 📞" : ""} · <em>{r.status}</em>
         </div>
       ))}
     </main>
