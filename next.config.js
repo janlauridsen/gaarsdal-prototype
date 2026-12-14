@@ -19,6 +19,12 @@ const nextConfig = {
         destination: '/om',
         permanent: true,
       },
+      // Kort link til kørelærere
+      {
+        source: '/koreproveangst',
+        destination: '/praestationsangst#koreprove',
+        permanent: true,
+      },
     ]
   },
 };
