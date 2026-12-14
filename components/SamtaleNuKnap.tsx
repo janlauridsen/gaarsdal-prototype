@@ -1,35 +1,50 @@
 // components/SamtaleNuKnap.tsx
 //
 // "Samtale nu"-knap. Vises KUN når Jan har sat sig til tilgængelig i /admin-samtale.
+// Tjekker status løbende (hvert 30. sek., kun når fanen er synlig), så en besøgende,
+// der allerede har siden åben, ser knappen dukke op, når Jan går online.
 // variant="header": til menuen (Tailwind). variant="inline": til CTA-bokse på emnesider.
 
 import Link from "next/link"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
-// Én fælles forespørgsel pr. sidevisning, selv om knappen optræder flere steder
-let availablePromise: Promise<boolean> | null = null
-function fetchAvailable(): Promise<boolean> {
-  if (!availablePromise) {
-    availablePromise = fetch("/api/samtale/request")
-      .then(r => r.json())
-      .then(d => Boolean(d.available))
-      .catch(() => false)
-    // Nulstil efter 60 sek., så klient-side navigation får frisk status
-    setTimeout(() => { availablePromise = null }, 60_000)
-  }
-  return availablePromise
+const POLL_MS = 30_000
+
+// Deler ét kald mellem flere knapper på samme side (cache i 5 sek.)
+let cached: { at: number; promise: Promise<boolean> } | null = null
+export function fetchSamtaleAvailable(): Promise<boolean> {
+  if (cached && Date.now() - cached.at < 5_000) return cached.promise
+  const promise = fetch("/api/samtale/request", { cache: "no-store" })
+    .then(r => r.json())
+    .then(d => Boolean(d.available))
+    .catch(() => false)
+  cached = { at: Date.now(), promise }
+  return promise
 }
 
-export default function SamtaleNuKnap({ variant = "inline", onClick }: { variant?: "header" | "inline"; onClick?: () => void }) {
+export function useSamtaleAvailable(): boolean {
   const router = useRouter()
   const [available, setAvailable] = useState(false)
 
   useEffect(() => {
     let alive = true
-    fetchAvailable().then(a => { if (alive) setAvailable(a) })
-    return () => { alive = false }
+    const check = () => {
+      if (document.visibilityState !== "visible") return
+      fetchSamtaleAvailable().then(a => { if (alive) setAvailable(a) })
+    }
+    check()
+    const t = setInterval(check, POLL_MS)
+    document.addEventListener("visibilitychange", check)
+    return () => { alive = false; clearInterval(t); document.removeEventListener("visibilitychange", check) }
   }, [router.asPath])
+
+  return available
+}
+
+export default function SamtaleNuKnap({ variant = "inline", onClick }: { variant?: "header" | "inline"; onClick?: () => void }) {
+  const router = useRouter()
+  const available = useSamtaleAvailable()
 
   if (!available || router.pathname === "/samtale-nu") return null
 
