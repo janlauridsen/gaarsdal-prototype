@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import SamtaleNuKnap from './SamtaleNuKnap'
 
 export default function Header({
   siteTitle = 'Gaarsdal Hypnoterapi',
@@ -72,6 +73,9 @@ export default function Header({
               </Link>
             ))}
 
+          {/* Samtale nu - kun når Jan er tilgængelig */}
+          <SamtaleNuKnap variant="header" />
+
           {/* CTA */}
           <Link
             href="/kontakt"
@@ -81,9 +85,11 @@ export default function Header({
           </Link>
         </nav>
 
-        {/* Mobile menu button */}
+        {/* Mobil: Samtale nu synlig uden at åbne menuen */}
+        <div className="md:hidden flex items-center gap-2">
+          <SamtaleNuKnap variant="header" onClick={() => setOpen(false)} />
         <button
-          className="md:hidden ml-3 p-2 rounded focus:outline-none focus:ring-2 focus:ring-accent"
+          className="ml-1 p-2 rounded focus:outline-none focus:ring-2 focus:ring-accent"
           aria-label={open ? 'Luk menu' : 'Åbn menu'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
@@ -112,6 +118,7 @@ export default function Header({
             )}
           </svg>
         </button>
+        </div>
       </div>
 
       {/* Mobile navigation */}
