@@ -48,18 +48,31 @@ export default function SamtaleNuKnap({ variant = "inline", onClick }: { variant
 
   if (!available || router.pathname === "/samtale-nu") return null
 
-  const dot = (
-    <span aria-hidden style={{ display: "inline-block", width: "8px", height: "8px", borderRadius: "50%", background: "#3FA34D", marginRight: "8px", verticalAlign: "middle" }} />
-  )
-
   if (variant === "header") {
+    // Foto af Jan med pulserende grøn "online"-prik (kendt mønster fra Messenger/Teams)
     return (
       <Link
         href="/samtale-nu"
         onClick={onClick}
-        className="border border-accent text-accent px-3 py-2 rounded-lg hover:bg-accent/10 transition whitespace-nowrap"
+        aria-label="Jan er online nu – start en gratis forsamtale"
+        title="Jan er online nu – start en gratis forsamtale"
+        className="flex items-center gap-2 rounded-full pr-1 hover:opacity-85 transition"
       >
-        {dot}Samtale nu
+        <span className="relative inline-block" style={{ width: 34, height: 34 }}>
+          <img
+            src="/jan-gaarsdal.jpg"
+            alt=""
+            width={34}
+            height={34}
+            className="rounded-full object-cover"
+            style={{ width: 34, height: 34, border: "2px solid #fff" }}
+          />
+          <span className="absolute" style={{ right: -1, bottom: -1, width: 12, height: 12 }}>
+            <span className="absolute inline-flex h-full w-full rounded-full animate-ping" style={{ background: "#3FA34D", opacity: 0.6 }} />
+            <span className="relative inline-flex rounded-full" style={{ width: 12, height: 12, background: "#3FA34D", border: "2px solid #fff" }} />
+          </span>
+        </span>
+        <span className="hidden sm:inline text-sm font-medium whitespace-nowrap" style={{ color: "#2E6B36" }}>Online nu</span>
       </Link>
     )
   }
@@ -70,7 +83,8 @@ export default function SamtaleNuKnap({ variant = "inline", onClick }: { variant
       onClick={onClick}
       style={{ fontSize: "14px", color: "#5A7049", textDecoration: "none", fontWeight: 500, padding: "7px 14px", border: "1px solid #627A52", borderRadius: "4px", background: "#fff" }}
     >
-      {dot}Samtale nu – Jan er online
+      <span aria-hidden style={{ display: "inline-block", width: "8px", height: "8px", borderRadius: "50%", background: "#3FA34D", marginRight: "8px", verticalAlign: "middle" }} />
+      Samtale nu – Jan er online
     </Link>
   )
 }
