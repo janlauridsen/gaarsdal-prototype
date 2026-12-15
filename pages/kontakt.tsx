@@ -3,6 +3,8 @@ import Head from "next/head";
 import { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import Link from "next/link";
+import { useSamtaleAvailable } from "../components/SamtaleNuKnap";
 
 export default function Kontakt() {
   const [form, setForm] = useState({
@@ -16,6 +18,7 @@ export default function Kontakt() {
     "idle"
   );
   const [errorMsg, setErrorMsg] = useState("");
+  const janOnline = useSamtaleAvailable();
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -105,7 +108,32 @@ export default function Kontakt() {
           relevant for dig.
         </p>
 
-        {/* AFKLARING - øverst nu */}
+        {/* VALG - hvordan vil du kontakte Jan? */}
+        <section className={`grid gap-4 mb-10 ${janOnline ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+          {janOnline && (
+            <Link href="/samtale-nu" className="block bg-surface-sage p-5 rounded-lg shadow-sm border border-accent hover:shadow-md transition">
+              <div className="font-medium mb-1">
+                <span aria-hidden style={{ display: "inline-block", width: 9, height: 9, borderRadius: "50%", background: "#3FA34D", marginRight: 8, verticalAlign: "middle" }} />
+                Samtale nu
+              </div>
+              <p className="text-sm text-muted">Jeg er online lige nu. Gratis forsamtale over video eller telefon – inden for få minutter.</p>
+            </Link>
+          )}
+          <Link href="/skriv-med-jan" className="block bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition">
+            <div className="font-medium mb-1">Skriv med mig</div>
+            <p className="text-sm text-muted">Skriv direkte med mig – jeg svarer selv. Live når jeg er online, ellers samme dag.</p>
+          </Link>
+          <a href="#formular" className="block bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition">
+            <div className="font-medium mb-1">Book gratis forsamtale</div>
+            <p className="text-sm text-muted">30 minutter, telefon eller fysisk i Birkerød. Send en besked herunder.</p>
+          </a>
+          <a href="tel:+4542807474" className="block bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition">
+            <div className="font-medium mb-1">Ring</div>
+            <p className="text-sm text-muted">42 80 74 74</p>
+          </a>
+        </section>
+
+        {/* AFKLARING */}
         <section className="bg-white p-6 rounded-lg shadow-sm mb-8">
           <h2 className="font-medium mb-2">Hvad er en "afklaring"?</h2>
           <p className="text-muted mb-3">
@@ -147,7 +175,7 @@ export default function Kontakt() {
         </div>
 
         {/* FORMULAR */}
-        <section className="bg-white p-6 rounded-lg shadow-sm">
+        <section id="formular" className="bg-white p-6 rounded-lg shadow-sm" style={{ scrollMarginTop: "110px" }}>
           <h2 className="font-medium mb-6">Send en besked</h2>
 
           {status === "success" ? (
