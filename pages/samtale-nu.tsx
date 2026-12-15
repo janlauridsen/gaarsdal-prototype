@@ -123,7 +123,7 @@ export default function SamtaleNu() {
         {phase === "unavailable" && (
           <div style={box}>
             <p style={{ margin: "0 0 12px" }}>Jan er ikke tilgængelig til en samtale lige nu. Lad siden stå åben – den opdaterer sig selv, når Jan kommer online.</p>
-            <Link href="/kontakt" style={{ color: "#5A7049", fontWeight: 500 }}>Skriv til Jan eller book en tid →</Link>
+            <Link href="/skriv-med-jan" style={{ color: "#5A7049", fontWeight: 500 }}>Skriv til Jan i stedet – han svarer samme dag →</Link>
           </div>
         )}
 
@@ -135,6 +135,9 @@ export default function SamtaleNu() {
               <li>Jan svarer normalt inden for få minutter – bliv på siden.</li>
               <li>Du får et link til en videosamtale i Google Meet. På computer kræver det ingen app. Vil du hellere tale i telefon, ringer Jan dig op.</li>
             </ol>
+            <p style={{ fontSize: "15px", color: "#4A463F", margin: "-12px 0 20px" }}>
+              Vil du hellere skrive? <Link href="/skriv-med-jan" style={{ color: "#5A7049", fontWeight: 500 }}>Skriv med Jan →</Link>
+            </p>
 
             <form onSubmit={submit} style={box}>
               <label style={label}>Navn</label>

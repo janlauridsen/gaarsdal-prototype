@@ -59,7 +59,10 @@ export default function AdminSamtale() {
   return (
     <main style={page}>
       <Head><title>{pending.length ? `(${pending.length}) ` : ""}Samtale nu – admin</title><meta name="robots" content="noindex, nofollow" /></Head>
-      <h1 style={{ fontSize: "22px", marginBottom: "16px" }}>Samtale nu – admin</h1>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <h1 style={{ fontSize: "22px", marginBottom: "16px" }}>Samtale nu – admin</h1>
+        <a href="/admin-chat" style={{ fontSize: "14px", color: "#5A7049" }}>Chat-indbakke →</a>
+      </div>
 
       {data && (!data.meetConfigured || !data.ntfyConfigured) && (
         <p style={{ background: "#FFF3D6", padding: "10px 14px", borderRadius: "6px" }}>
