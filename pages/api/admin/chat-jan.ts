@@ -51,6 +51,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // Mail kun, hvis den besøgende ikke sidder med tråden åben lige nu
   const visitorActive = Date.now() - thread.visitorSeenAt < VISITOR_ACTIVE_MS
   const email = visitorActive ? "visitor_active" : await emailVisitor(thread)
+  console.log(`[chat-jan] svar thread=${thread.id} email=${email} visitorSeenSec=${Math.round((Date.now() - thread.visitorSeenAt) / 1000)}`)
 
   return res.status(200).json({ ok: true, email })
 }
