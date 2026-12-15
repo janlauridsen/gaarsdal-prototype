@@ -145,7 +145,8 @@ export async function notifyJan(urgent: boolean): Promise<void> {
 // Mail til besøgende om at Jan har svaret. Kun link - ikke selve beskeden.
 export async function emailVisitor(t: ChatThread): Promise<string> {
   const key = process.env.RESEND_API_KEY
-  if (!key || !t.email.includes("@")) return "skipped"
+  if (!key) { console.error(`[chat-jan] mail skipped: RESEND_API_KEY mangler thread=${t.id}`); return "skipped_no_key" }
+  if (!t.email.includes("@")) { console.error(`[chat-jan] mail skipped: ugyldig mail thread=${t.id}`); return "skipped_no_email" }
   const site = process.env.SITE_URL || "https://gaarsdal.net"
   const from = process.env.HANDOFF_FROM_EMAIL ?? "noreply@gaarsdal.net"
   const link = `${site}/skriv-med-jan?id=${t.id}&t=${t.token}`
@@ -161,8 +162,15 @@ export async function emailVisitor(t: ChatThread): Promise<string> {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({ from, to: [t.email], subject: "Jan har svaret dig", html }),
     })
-    return r.ok ? "sent" : `error_${r.status}`
-  } catch {
+    if (r.ok) {
+      console.log(`[chat-jan] mail sendt thread=${t.id}`)
+      return "sent"
+    }
+    const body = await r.text().catch(() => "")
+    console.error(`[chat-jan] mail fejlede thread=${t.id} status=${r.status} from=${from} body=${body.slice(0, 300)}`)
+    return `error_${r.status}`
+  } catch (e: any) {
+    console.error(`[chat-jan] mail exception thread=${t.id} ${String(e?.message || e).slice(0, 200)}`)
     return "exception"
   }
 }
