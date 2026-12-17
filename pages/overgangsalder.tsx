@@ -2,6 +2,7 @@ import Head from "next/head"
 import Link from "next/link"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import KortSvar from "../components/KortSvar"
 
 export default function OvergangsalderPage() {
   return (
@@ -18,7 +19,7 @@ export default function OvergangsalderPage() {
         <meta property="og:type" content="website" />
         <meta name="robots" content="index, follow" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalWebPage", name: "Overgangsalder og hypnoterapi", description: "Hypnoterapi til hedeture, søvnproblemer og humørsvingninger i overgangsalderen. Jan Gaarsdal, Birkerød.", url: "https://gaarsdal.net/overgangsalder", provider: { "@type": "Person", name: "Jan Gaarsdal", url: "https://gaarsdal.net/om", telephone: "+4542807474" } }) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan hypnose hjælpe mod gener i overgangsalderen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Hypnoterapi arbejder med nervesystemet og kan reducere både hedeture, søvnproblemer og den følelsesmæssige uro der følger overgangsalderen. Kliniske studier viser markant reduktion i hedetur-hyppighed.\"}},{\"@type\":\"Question\",\"name\":\"Kan hypnose hjælpe mod hedeture?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Studier viser at hypnoterapi kan reducere både hyppigheden og intensiteten af hedeture markant. Det sker ved at arbejde med nervesystemet der forstærker reaktionen.\"}},{\"@type\":\"Question\",\"name\":\"Er hypnose et alternativ til hormonbehandling?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Hypnoterapi er en ikke-medicinsk tilgang der kan stå alene eller supplere anden behandling. Det er særligt relevant for kvinder der ikke ønsker eller kan bruge hormonbehandling. Beslutningen om hormonbehandling tages altid med din læge.\"}},{\"@type\":\"Question\",\"name\":\"Hjælper hypnose mod humørsvingninger i overgangsalderen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Hypnoterapi arbejder med den følelsesmæssige regulering og det nervesystem der påvirkes af hormonelle forandringer, så du genvinder mere balance og ro i hverdagen.\"}}]}" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan hypnose hjælpe mod gener i overgangsalderen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Hypnoterapi arbejder med nervesystemet og kan reducere både hedeture, søvnproblemer og den følelsesmæssige uro der følger overgangsalderen. Kliniske studier viser markant reduktion i hedetur-hyppighed.\"}},{\"@type\":\"Question\",\"name\":\"Kan hypnose hjælpe mod hedeture?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. I et randomiseret forsøg faldt antallet af hedeture med 74 pct. efter fem sessioner med hypnose, mod 17 pct. i kontrolgruppen. The Menopause Society (tidligere NAMS) anbefaler i sin vejledning fra 2023 klinisk hypnose som ikke-hormonel behandling mod hedeture.\"}},{\"@type\":\"Question\",\"name\":\"Er hypnose et alternativ til hormonbehandling?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Hypnoterapi er en ikke-medicinsk tilgang der kan stå alene eller supplere anden behandling. Det er særligt relevant for kvinder der ikke ønsker eller kan bruge hormonbehandling. Beslutningen om hormonbehandling tages altid med din læge.\"}},{\"@type\":\"Question\",\"name\":\"Hjælper hypnose mod humørsvingninger i overgangsalderen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Hypnoterapi arbejder med den følelsesmæssige regulering og det nervesystem der påvirkes af hormonelle forandringer, så du genvinder mere balance og ro i hverdagen.\"}}]}" }} />
       </Head>
 
       <main style={{ maxWidth: "860px", margin: "0 auto", padding: "120px 20px 80px", fontFamily: "'DM Sans', system-ui, -apple-system, sans-serif", lineHeight: 1.7, color: "#2C2A28" }}>
@@ -28,6 +29,12 @@ export default function OvergangsalderPage() {
           <p style={{ fontSize: "19px", lineHeight: 1.65, color: "#4A463F", marginBottom: "18px", maxWidth: "700px" }}>Hedeture der vækker dig om natten og ødelægger søvnen. Humørsvingninger du ikke genkender som dine egne. En diffus uro eller irritabilitet der dukker op uden grund. Du fungerer, men det koster mere end det burde. Og du føler dig ikke som dig selv.</p>
           <p style={{ fontSize: "17px", lineHeight: 1.7, color: "#4A463F", maxWidth: "700px" }}>Overgangsalderen er ikke kun en hormonel forandring. Den påvirker nervesystemet, søvnen og den følelsesmæssige regulering direkte - og det kan der arbejdes med.</p>
         </section>
+
+        <KortSvar sporgsmaal="Virker hypnose mod hedeture i overgangsalderen?">
+          <p style={{ margin: 0 }}>
+            Ja, og det er et af de områder, hvor forskningen i hypnose er stærkest. Den amerikanske menopauseforening (The Menopause Society, tidligere NAMS) anbefaler i sin vejledning fra 2023 klinisk hypnose mod hedeture som ikke-hormonel behandling. Hormonbehandling er fortsat den mest effektive behandling. Hypnose er et alternativ eller et supplement, især hvis du ikke kan eller vil bruge hormoner.
+          </p>
+        </KortSvar>
 
         <section style={{ marginBottom: "60px" }}>
           <h2 style={{ fontSize: "24px", fontWeight: 600, marginBottom: "20px" }}>Hvad der faktisk sker</h2>
@@ -47,9 +54,10 @@ export default function OvergangsalderPage() {
 
         <section style={{ marginBottom: "60px", padding: "32px", background: "#F5F3EE", borderRadius: "10px" }}>
           <h2 style={{ fontSize: "22px", fontWeight: 600, marginBottom: "16px" }}>Hvad forskning viser om hypnose og overgangsalder</h2>
-          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>Et klinisk studie fra Baylor University (Elkins et al., Menopause 2013) fandt at hypnoterapi reducerede hyppigheden af hedeture med 74 pct. hos postmenopausale kvinder over 12 uger. North American Menopause Society fremhæver hypnoterapi som en evidensbaseret ikke-hormonel behandling ved vasomotoriske symptomer.</p>
-          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>Professor Bobby Zachariae, Aarhus Universitet, som har forsket i hypnosens effekter i årtier, bekræfter hypnosens veldokumenterede effekt på angst og søvn - begge centrale komponenter i overgangsalderens symptomkompleks.</p>
-          <p style={{ fontSize: "16px", color: "#6B675F", fontStyle: "italic", lineHeight: 1.7 }}>Kilde: <a href="https://www.menopause.org" target="_blank" rel="noopener" style={{ color: "#5A7049", textDecoration: "underline" }}>North American Menopause Society</a>, Elkins et al. (2012) Menopause Journal.</p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>I et randomiseret forsøg fra Baylor University (Elkins et al., Menopause 2013) med 187 kvinder efter overgangsalderen faldt antallet af hedeture med 74 pct. efter fem ugentlige sessioner med hypnose, mod 17 pct. i kontrolgruppen.</p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>The Menopause Society (tidligere NAMS) anbefaler i sin vejledning fra 2023 om ikke-hormonel behandling klinisk hypnose mod hedeture, sammen med bl.a. kognitiv adfærdsterapi og visse typer medicin. En oversigtsartikel fra 2024 fandt, at det kun var i studierne af klinisk hypnose, at hedeture blev både færre og mildere. Kognitiv adfærdsterapi hjalp især på, hvor meget generne fylder i hverdagen.</p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>Forbehold: Hormonbehandling er fortsat den mest effektive behandling mod hedeture. Forskningen i hypnose handler mest om hedeture og nattesved. Effekten på humør og søvn i overgangsalderen er mindre undersøgt.</p>
+          <p style={{ fontSize: "16px", color: "#6B675F", fontStyle: "italic", lineHeight: 1.7 }}>Kilde: <a href="https://menopause.org" target="_blank" rel="noopener" style={{ color: "#5A7049", textDecoration: "underline" }}>The Menopause Society</a> (vejledning 2023), Elkins et al. (2013) Menopause.</p>
         </section>
 
         <section style={{ marginBottom: "60px" }}>
@@ -106,7 +114,7 @@ export default function OvergangsalderPage() {
           <h2 style={{ fontSize: "24px", fontWeight: 600, marginBottom: "24px" }}>Ofte stillede spørgsmål om overgangsalder og hypnose</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             {[
-              { q: "Kan hypnose hjælpe mod hedeture?", a: "Ja. Et klinisk studie fra Baylor University viste 74 pct. reduktion i hedetur-hyppighed ved hypnoterapi over 12 uger. North American Menopause Society anbefaler hypnoterapi som en evidensbaseret ikke-hormonel behandling." },
+              { q: "Kan hypnose hjælpe mod hedeture?", a: "Ja. I et randomiseret forsøg fra Baylor University faldt antallet af hedeture med 74 pct. efter fem sessioner med hypnose, mod 17 pct. i kontrolgruppen. The Menopause Society (tidligere NAMS) anbefaler klinisk hypnose som ikke-hormonel behandling mod hedeture." },
               { q: "Er hypnose et alternativ til hormonbehandling?", a: "Hypnoterapi er en ikke-medicinsk tilgang der kan stå alene eller supplere hormonbehandling. Det er særligt relevant for kvinder der ikke ønsker eller ikke kan bruge hormoner. Beslutningen om hormonbehandling tages altid i samråd med din læge." },
               { q: "Hjælper hypnose mod humørsvingninger?", a: "Ja. Hypnoterapi arbejder med nervesystemets følelsesmæssige regulering og reducerer det forhøjede beredskabsniveau der gør reaktioner stærkere end situationen kalder på. Mange oplever mere ro og stabilitet allerede efter de første sessioner." },
               { q: "Kan hypnose hjælpe selv om jeg er i postmenopause?", a: "Ja. Hypnoterapi ved vasomotoriske symptomer er primært dokumenteret hos postmenopausale kvinder. Det er aldrig for tidligt eller for sent at adressere symptomerne." },
