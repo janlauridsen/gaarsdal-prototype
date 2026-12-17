@@ -2,6 +2,7 @@ import Head from "next/head"
 import Link from "next/link"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import KortSvar from "../components/KortSvar"
 import SamtaleNuKnap from "../components/SamtaleNuKnap"
 
 export default function PraestationsangstPage() {
@@ -38,7 +39,7 @@ export default function PraestationsangstPage() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod præstationsangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Hypnoterapi ændrer den fysiologiske stressrespons i præstationssituationen, så nervesystemet aktiverer ro og fokus i stedet for panik. Resultater kommer ofte hurtigt ved situationsbestemt præstationsangst.\"}}, {\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod eksamensangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Eksamensangst er en stressrespons hvor adgangen til det man ved blokeres. Hypnoterapi træner nervesystemet til at forblive roligt og fokuseret i prøvesituationen, så du kan præstere efter dit faktiske niveau.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor lang tid før min eksamen skal jeg starte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Helst nogle uger før, så der er tid til at arbejde med reaktionen. Men selv få sessioner tæt på en eksamen kan have effekt. Kontakt Jan i god tid hvis muligt.\"}}, {\"@type\": \"Question\", \"name\": \"Hjælper hypnose mod køreprøveangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Jan har arbejdet med over 30 med køreprøveangst, henvist af den samme kørelærer, som fortæller at de består. De fleste har kun brug for én session.\"}}]}" }}
+          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod præstationsangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Hypnoterapi ændrer den fysiologiske stressrespons i præstationssituationen, så nervesystemet aktiverer ro og fokus i stedet for panik. Resultater kommer ofte hurtigt ved situationsbestemt præstationsangst.\"}}, {\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod eksamensangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Eksamensangst er en stressrespons, hvor adgangen til det, man ved, blokeres. En metaanalyse af randomiserede forsøg og en systematisk gennemgang fra 2023 finder, at hypnose mindsker eksamensangst. Hypnoterapi træner nervesystemet til at forblive roligt og fokuseret i prøvesituationen.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor lang tid før min eksamen skal jeg starte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Helst nogle uger før, så der er tid til at arbejde med reaktionen. Men selv få sessioner tæt på en eksamen kan have effekt. Kontakt Jan i god tid hvis muligt.\"}}, {\"@type\": \"Question\", \"name\": \"Hjælper hypnose mod køreprøveangst?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Jan har arbejdet med over 30 med køreprøveangst, henvist af den samme kørelærer, som fortæller at de består. De fleste har kun brug for én session.\"}}]}" }}
         />
       </Head>
 
@@ -77,6 +78,13 @@ export default function PraestationsangstPage() {
             </div>
           </div>
         </section>
+
+        {/* KORT SVAR */}
+        <KortSvar sporgsmaal="Virker hypnose mod præstations- og eksamensangst?">
+          <p style={{ margin: 0 }}>
+            Ja, især ved eksamensangst er der god forskning. En metaanalyse af randomiserede forsøg og en systematisk gennemgang fra 2023 finder begge, at hypnose mindsker eksamensangst. Om køreprøve og jobsamtaler findes der ikke egne studier, men mekanismen er den samme: en stressreaktion, der blokerer, når det gælder.
+          </p>
+        </KortSvar>
 
         {/* HVAD DER SKER */}
         <section style={{ marginBottom: "60px" }}>
@@ -118,6 +126,23 @@ export default function PraestationsangstPage() {
           </p>
         </section>
 
+
+        {/* FORSKNING */}
+        <section style={{ marginBottom: "60px", padding: "32px", background: "#F5F3EE", borderRadius: "10px" }}>
+          <h2 style={{ fontSize: "22px", fontWeight: 600, marginBottom: "16px" }}>Hvad forskning viser om hypnose og præstationsangst</h2>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
+            En metaanalyse af fem randomiserede forsøg (Baker et al., 2009) fandt, at hypnose hjalp med at sænke eksamensangst. En systematisk gennemgang i Cogent Psychology (2023) konkluderer ligeledes, at hypnose mindsker eksamensangst hos studerende.
+          </p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
+            I et randomiseret forsøg med 90 medicinstuderende fik 64 pct. i hypnosegruppen en klinisk betydende forbedring, og hypnose virkede bedre end progressiv muskelafspænding. En større metaanalyse af hypnose mod angst (Valentine et al., 2019) fandt, at effekten var størst, når hypnose blev kombineret med anden psykologisk behandling.
+          </p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
+            Forbehold: Mange af studierne er små, og forskerne efterlyser mere grundige forsøg. Forskningen handler mest om eksamen. Erfaringen med køreprøve og jobsamtaler bygger på praksis, bl.a. over 30 elever henvist fra samme køreskole.
+          </p>
+          <p style={{ fontSize: "16px", color: "#6B675F", fontStyle: "italic", lineHeight: 1.7 }}>
+            Kilde: Baker et al. (2009), Cogent Psychology (2023), Valentine et al. (2019) International Journal of Clinical and Experimental Hypnosis.
+          </p>
+        </section>
 
         {/* CITAT - KØREPRØVE */}
         <section style={{ marginBottom: "60px", padding: "32px", background: "#fff", borderRadius: "10px", border: "1px solid #E3DFD5", borderLeft: "4px solid #5A7049" }}>
@@ -225,7 +250,7 @@ export default function PraestationsangstPage() {
             </div>
             <div style={{ borderBottom: "1px solid #E3DFD5", paddingBottom: "16px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px", color: "#2C2A28" }}>Kan hypnose hjælpe mod eksamensangst?</h3>
-              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Ja. Eksamensangst er en stressrespons hvor adgangen til det man ved blokeres. Hypnoterapi træner nervesystemet til at forblive roligt og fokuseret i prøvesituationen, så du kan præstere efter dit faktiske niveau.</p>
+              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Ja. Eksamensangst er en stressrespons, hvor adgangen til det, man ved, blokeres. En metaanalyse af randomiserede forsøg og en systematisk gennemgang fra 2023 finder, at hypnose mindsker eksamensangst. Hypnoterapi træner nervesystemet til at forblive roligt og fokuseret i prøvesituationen.</p>
             </div>
             <div style={{ borderBottom: "1px solid #E3DFD5", paddingBottom: "16px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px", color: "#2C2A28" }}>Hvor lang tid før min eksamen skal jeg starte?</h3>
