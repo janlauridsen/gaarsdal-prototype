@@ -2,6 +2,7 @@ import Head from "next/head"
 import Link from "next/link"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import KortSvar from "../components/KortSvar"
 
 export default function TinnitusPage() {
   return (
@@ -37,7 +38,7 @@ export default function TinnitusPage() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod tinnitus?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Hypnoterapi arbejder med hjernens reaktion på tinnituslyden og det stressniveau der forstærker den. Målet er sjældent at fjerne lyden helt, men at ændre den automatiske reaktion, så lyden fylder mindre i bevidstheden.\"}}, {\"@type\": \"Question\", \"name\": \"Kan hypnose fjerne min tinnitus helt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sjældent helt, men mange oplever at lyden fylder markant mindre når hjernens reaktion på den ændres. Når lyden ikke længere udløser uro, falder den i baggrunden som anden konstant baggrundsstøj.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor mange sessioner kræver tinnitus?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jan anbefaler typisk at starte med et kort forløb og derefter vurdere effekten. Mange oplever bedring efter de første sessioner. Det er vigtigt at have fået tinnitus undersøgt af en læge først.\"}}, {\"@type\": \"Question\", \"name\": \"Hvorfor forværres min tinnitus når jeg er stresset?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Når nervesystemet er i beredskab, skærpes sansernes opmærksomhed, også på tinnituslyden. Stress og tinnitus hænger tæt sammen, og stressreduktion er en central del af hypnoterapien.\"}}]}" }}
+          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod tinnitus?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hypnose fjerner ikke lyden, og forskningen i direkte effekt på tinnitus er sparsom. Hypnoterapi arbejder med stressniveauet og hjernens reaktion på lyden, som afgør, hvor meget den fylder. Afspænding anbefales i tinnitus-retningslinjer, og hypnose er en måde at opnå den på.\"}}, {\"@type\": \"Question\", \"name\": \"Kan hypnose fjerne min tinnitus helt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sjældent helt, men mange oplever at lyden fylder markant mindre når hjernens reaktion på den ændres. Når lyden ikke længere udløser uro, falder den i baggrunden som anden konstant baggrundsstøj.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor mange sessioner kræver tinnitus?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jan anbefaler typisk at starte med et kort forløb og derefter vurdere effekten. Mange oplever bedring efter de første sessioner. Det er vigtigt at have fået tinnitus undersøgt af en læge først.\"}}, {\"@type\": \"Question\", \"name\": \"Hvorfor forværres min tinnitus når jeg er stresset?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Når nervesystemet er i beredskab, skærpes sansernes opmærksomhed, også på tinnituslyden. Stress og tinnitus hænger tæt sammen, og stressreduktion er en central del af hypnoterapien.\"}}]}" }}
         />
       </Head>
 
@@ -55,6 +56,13 @@ export default function TinnitusPage() {
             Tinnitus er reel. Men hvor meget den fylder afhænger i høj grad af hjernens reaktion på lyden - og det kan ændres.
           </p>
         </section>
+
+        {/* KORT SVAR */}
+        <KortSvar sporgsmaal="Virker hypnose mod tinnitus?">
+          <p style={{ margin: 0 }}>
+            Hypnose fjerner ikke lyden, og der findes ikke god forskning, der viser, at hypnoterapi i sig selv behandler tinnitus. Det, hypnose kan hjælpe med, er stressen og den automatiske reaktion på lyden. Afspænding er netop noget, tinnitus-retningslinjer anbefaler, og hypnose er en måde at opnå den på. Derfor oplever mange, at lyden fylder mindre.
+          </p>
+        </KortSvar>
 
         {/* MEKANISME */}
         <section style={{ marginBottom: "60px" }}>
@@ -89,10 +97,16 @@ export default function TinnitusPage() {
             Cirka 15-20 pct. af voksne oplever tinnitus i en grad der påvirker hverdagen. For ca. 2-3 pct. er generne så udtalte at de påvirker søvn, koncentration og livskvalitet alvorligt. Der findes ingen medicinsk kur, og behandlingen fokuserer derfor på at ændre reaktionen på lyden snarere end lyden selv.
           </p>
           <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
-            Kognitiv adfærdsterapi (KAT) og hypnoterapi dokumenteres begge som effektive til at reducere tinnitusbelastning. Professor Bobby Zachariae, Aarhus Universitet, har forsket i hypnosens effekt på nervesystemet og fremhæver metoden som veldokumenteret til stressreduktion - en central komponent i tinnitusbehandling.
+            Den bedst dokumenterede psykologiske behandling er kognitiv adfærdsterapi (KAT). Den fjerner heller ikke lyden, men mindsker belastningen.
+          </p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
+            Forskningen i hypnose mod tinnitus er sparsom og af blandet kvalitet. En oversigtsartikel i International Tinnitus Journal (2008) fandt, at nogle patienter har gavn af hypnose, men at det er uklart, hvordan den klarer sig sammenlignet med andre behandlinger. I et randomiseret forsøg med 92 personer havde 55 pct. færre gener efter tre sessioner med selvhypnose, men lige så mange fik det bedre efter én samtale.
+          </p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
+            Den britiske patientorganisation Tinnitus UK skriver, at der ikke er evidens for, at hypnoterapi virker mod selve tinnitus. Afspænding anbefales derimod i retningslinjerne, og hypnoterapi kan overvejes som en måde at opnå bedre afspænding på. Det er dét, Jan arbejder med: stressniveauet og reaktionen på lyden, ikke lyden selv.
           </p>
           <p style={{ fontSize: "16px", color: "#6B675F", fontStyle: "italic", lineHeight: 1.7 }}>
-            Kilde: <a href="https://hoereforeningen.dk" target="_blank" rel="noopener" style={{ color: "#5A7049", textDecoration: "underline" }}>Høreforeningen.dk</a>, British Tinnitus Association, Netdoktor.dk.
+            Kilde: <a href="https://tinnitus.org.uk" target="_blank" rel="noopener" style={{ color: "#5A7049", textDecoration: "underline" }}>Tinnitus UK</a>, International Tinnitus Journal (2008), <a href="https://hoereforeningen.dk" target="_blank" rel="noopener" style={{ color: "#5A7049", textDecoration: "underline" }}>Høreforeningen.dk</a>.
           </p>
         </section>
 
@@ -186,7 +200,7 @@ export default function TinnitusPage() {
             {[
               {
                 q: "Kan hypnose hjælpe mod tinnitus?",
-                a: "Ja. Hypnoterapi arbejder med hjernens reaktion på tinnituslyden og det stressniveau der forstærker den. Målet er sjældent at fjerne lyden helt, men at ændre den automatiske reaktion, så lyden fylder mindre i bevidstheden og i hverdagen.",
+                a: "Hypnose fjerner ikke lyden, og forskningen i direkte effekt på tinnitus er sparsom. Hypnoterapi arbejder med stressniveauet og hjernens reaktion på lyden, som afgør, hvor meget den fylder. Afspænding anbefales i tinnitus-retningslinjer, og hypnose er en måde at opnå den på.",
               },
               {
                 q: "Kan hypnose fjerne min tinnitus helt?",
