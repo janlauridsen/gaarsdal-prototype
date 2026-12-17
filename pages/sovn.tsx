@@ -2,6 +2,7 @@ import Head from "next/head"
 import Link from "next/link"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import KortSvar from "../components/KortSvar"
 
 export default function SovnPage() {
   return (
@@ -37,7 +38,7 @@ export default function SovnPage() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod søvnproblemer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Hypnotisk tilstand og søvnindledning aktiverer de samme neurologiske mekanismer. Hypnoterapi lærer nervesystemet at slippe ned i ro, så søvnen kommer naturligt i stedet for at skulle tvinges frem.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor hurtigt virker hypnose mod søvnløshed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nogle mærker en forskel hurtigt, andre har brug for længere tid. Da søvnproblemer ofte handler om en lært association mellem sengen og uro, kan ændringen af det mønster ske relativt hurtigt.\"}}, {\"@type\": \"Question\", \"name\": \"Hvorfor virker gode søvnvaner ikke for mig?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fordi søvnproblemer sjældent handler om vaner alene. De handler om et nervesystem i beredskab og en hjerne der har lært at forbinde sengen med uro. Den association kan ikke ændres ved viljestyrke eller rutiner alene.\"}}, {\"@type\": \"Question\", \"name\": \"Er hypnose mod søvn det samme som søvnmedicin?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nej. Søvnmedicin dæmper symptomet midlertidigt, mens hypnoterapi arbejder med årsagen til at nervesystemet ikke slipper ned. Hypnose har ingen bivirkninger og skaber ikke afhængighed.\"}}]}" }}
+          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan hypnose hjælpe mod søvnproblemer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Det kan den for nogle, men forskningen er begrænset. Hypnoterapi arbejder med den uro og det beredskab, der holder nervesystemet vågent, så søvnen kan komme af sig selv. Ved langvarig søvnløshed er kognitiv adfærdsterapi for søvnløshed (KAT-I) førstevalget, og hypnose kan være et supplement.\"}}, {\"@type\": \"Question\", \"name\": \"Hvor hurtigt virker hypnose mod søvnløshed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nogle mærker en forskel hurtigt, andre har brug for længere tid. Da søvnproblemer ofte handler om en lært association mellem sengen og uro, kan ændringen af det mønster ske relativt hurtigt.\"}}, {\"@type\": \"Question\", \"name\": \"Hvorfor virker gode søvnvaner ikke for mig?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fordi søvnproblemer sjældent handler om vaner alene. De handler om et nervesystem i beredskab og en hjerne der har lært at forbinde sengen med uro. Den association kan ikke ændres ved viljestyrke eller rutiner alene.\"}}, {\"@type\": \"Question\", \"name\": \"Er hypnose mod søvn det samme som søvnmedicin?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nej. Søvnmedicin dæmper symptomet midlertidigt, mens hypnoterapi arbejder med årsagen til at nervesystemet ikke slipper ned. Hypnose har få bivirkninger og skaber ikke afhængighed.\"}}]}" }}
         />
       </Head>
 
@@ -56,17 +57,27 @@ export default function SovnPage() {
           </p>
         </section>
 
+        {/* KORT SVAR */}
+        <KortSvar sporgsmaal="Virker hypnose mod søvnproblemer?">
+          <p style={{ margin: 0 }}>
+            Måske, men evidensen er begrænset. Studierne peger på gavnlige effekter og få bivirkninger, men de er små og af svingende kvalitet. Førstevalget mod langvarig søvnløshed er kognitiv adfærdsterapi for søvnløshed (KAT-I). Hypnose kan bruges som supplement, især når uro og et nervesystem i beredskab holder dig vågen.
+          </p>
+        </KortSvar>
+
         {/* HVAD FORSKNING VISER */}
         <section style={{ marginBottom: "60px", padding: "32px", background: "#F5F3EE", borderRadius: "10px" }}>
-          <h2 style={{ fontSize: "22px", fontWeight: 600, marginBottom: "16px" }}>Hvad forskning viser om søvn</h2>
+          <h2 style={{ fontSize: "22px", fontWeight: 600, marginBottom: "16px" }}>Hvad forskning viser om hypnose og søvn</h2>
           <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
-            Sundhedsstyrelsen anbefaler, at voksne sover mindst 7 timer pr. nat. Ny forskning publiceret i Nature (2025) viser, at både for kort og for lang søvn accelererer den biologiske aldring i otte organer, hjernen, lunger, lever, immunsystem og flere andre.
+            En systematisk gennemgang i Journal of Clinical Sleep Medicine (Chamine, Atchley og Oken, 2018) fandt gavnlige effekter af hypnose på søvn og få bivirkninger. Forfatterne konkluderer dog, at evidensen er begrænset af små studier og lav metodisk kvalitet.
           </p>
           <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
-            Samme forskning finder, at for lidt søvn øger risikoen for hjerte-kar-sygdomme, diabetes og en række muskel- og ledsygdomme. Mænd ser ud til at være mere sårbare overfor søvnunderskud end kvinder.
+            En metaanalyse fra 2015 (Lam et al., Complementary Therapies in Medicine) samlede 13 randomiserede forsøg med 502 deltagere om hypnose og beslægtede teknikker som autogen træning og guidede forestillinger. Resultaterne pegede på kortere tid til at falde i søvn, men 11 af de 13 forsøg var af lav kvalitet.
+          </p>
+          <p style={{ fontSize: "16px", marginBottom: "12px", lineHeight: 1.7 }}>
+            Europæiske retningslinjer anbefaler kognitiv adfærdsterapi for søvnløshed (KAT-I) som førstevalg ved langvarig søvnløshed. Hypnoterapi er ikke en erstatning for den, men kan supplere ved at arbejde med den uro, der holder nervesystemet vågent.
           </p>
           <p style={{ fontSize: "16px", color: "#6B675F", fontStyle: "italic", lineHeight: 1.7 }}>
-            Kilde: Nature, maj 2025. <a href="https://www.sst.dk" target="_blank" rel="noopener" style={{ color: "#5A7049", textDecoration: "underline" }}>Sundhedsstyrelsen.dk</a>.
+            Kilde: Chamine et al. (2018) Journal of Clinical Sleep Medicine, Lam et al. (2015) Complementary Therapies in Medicine, Europæiske retningslinjer for søvnløshed.
           </p>
         </section>
 
@@ -186,7 +197,7 @@ export default function SovnPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             <div style={{ borderBottom: "1px solid #E3DFD5", paddingBottom: "16px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px", color: "#2C2A28" }}>Kan hypnose hjælpe mod søvnproblemer?</h3>
-              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Ja. Hypnotisk tilstand og søvnindledning aktiverer de samme neurologiske mekanismer. Hypnoterapi lærer nervesystemet at slippe ned i ro, så søvnen kommer naturligt i stedet for at skulle tvinges frem.</p>
+              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Det kan den for nogle, men forskningen er begrænset. Hypnoterapi arbejder med den uro og det beredskab, der holder nervesystemet vågent, så søvnen kan komme af sig selv. Ved langvarig søvnløshed er kognitiv adfærdsterapi for søvnløshed (KAT-I) førstevalget, og hypnose kan være et supplement.</p>
             </div>
             <div style={{ borderBottom: "1px solid #E3DFD5", paddingBottom: "16px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px", color: "#2C2A28" }}>Hvor hurtigt virker hypnose mod søvnløshed?</h3>
@@ -198,7 +209,7 @@ export default function SovnPage() {
             </div>
             <div style={{ borderBottom: "1px solid #E3DFD5", paddingBottom: "16px" }}>
               <h3 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px", color: "#2C2A28" }}>Er hypnose mod søvn det samme som søvnmedicin?</h3>
-              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Nej. Søvnmedicin dæmper symptomet midlertidigt, mens hypnoterapi arbejder med årsagen til at nervesystemet ikke slipper ned. Hypnose har ingen bivirkninger og skaber ikke afhængighed.</p>
+              <p style={{ fontSize: "16px", color: "#4A463F", lineHeight: 1.7 }}>Nej. Søvnmedicin dæmper symptomet midlertidigt, mens hypnoterapi arbejder med årsagen til at nervesystemet ikke slipper ned. Hypnose har få bivirkninger og skaber ikke afhængighed.</p>
             </div>
           </div>
         </section>
