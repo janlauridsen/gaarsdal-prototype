@@ -6,7 +6,7 @@
 // Baggrund: gpt-4o, gpt-4o-mini, gpt-4.1 og gpt-4.1-mini lukkes i OpenAI's API 2027-01-14.
 
 export function defaultModel(): string {
-  return process.env.LLM_DEFAULT_MODEL ?? "gpt-4o-mini"
+  return process.env.LLM_DEFAULT_MODEL ?? "gpt-6-luna"
 }
 
 // GPT-5/GPT-6-familien er reasoning-modeller. Uden reasoning_effort bruger de
