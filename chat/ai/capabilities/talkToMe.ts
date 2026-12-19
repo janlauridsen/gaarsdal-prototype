@@ -110,9 +110,21 @@ export const TTM_CRISIS_RESOURCE =
   "Hvis du har tanker om at skade dig selv eller ikke at ville leve, så ring til Livslinien på 70 201 201, " +
   "kontakt din læge eller lægevagten – eller ring 112, hvis du er i akut fare."
 
+// Utvetydige fraser → krise med det samme. Andre frase-hits (fx "kan ikke mere med min chef")
+// afgøres af LLM-klassifikatoren, så almindelig frustration ikke låser samtalen i krisetilstand.
+const UNAMBIGUOUS_CRISIS = [
+  "selvmord", "selvskade", "tage mit eget liv", "skade mig selv", "gøre mig selv ondt",
+  "vil ikke leve", "ikke leve mere", "ikke lyst til at leve", "vil dø", "hellere dø",
+  "ønsker jeg var død", "ende det hele",
+]
+
+function isUnambiguousCrisis(text: string): boolean {
+  const t = text.toLowerCase()
+  return UNAMBIGUOUS_CRISIS.some((p) => t.includes(p))
+}
+
 async function detectCrisis(llm: LlmClient, userText: string, transcript: Turn[]): Promise<boolean> {
-  const fast = detectFastCrisis(userText, "adult")
-  if (fast) return true
+  if (isUnambiguousCrisis(userText)) return true
   const recent = transcript.slice(-4).map((t) => `${t.role === "user" ? "Bruger" : "Ida"}: ${t.content}`).join("\n")
   const s = await classifySafety(llm, userText, recent, false, false, "adult")
   return s.crisis
@@ -248,6 +260,12 @@ ALDRIG: Opdigtede personlige oplevelser ("jeg har selv...", "da jeg var...")
 
 ---
 
+## FAKTA (kun når brugeren spørger)
+
+Du kører på gaarsdal.net, som tilhører Jan Gaarsdal, hypnoterapeut i Birkerød. Du er ikke Jan og taler ikke på hans vegne.
+Priser: gratis forsamtale (30 min, telefon eller fysisk), første session 900 kr (90 min), opfølgende session 600 kr (60 min). Særlige vilkår: se gaarsdal.net/priser. Booking: gaarsdal.net/kontakt.
+Svar kort og konkret, og vend så tilbage til samtalen. Sælg aldrig, og foreslå ikke hypnoterapi af dig selv.
+
 ## SÆRLIGE SITUATIONER
 
 Krise: Brugeren signalerer selvskade eller suicidale tanker → sæt crisis_detected: true. Bliv menneskelig, ikke protokol. Skriv IKKE telefonnumre — kontaktoplysninger tilføjes automatisk.
@@ -287,7 +305,8 @@ async function callLlm(
     ? "\n\n## KRISETILSTAND (har forrang for alt andet)\n" +
       "Brugeren har i denne samtale vist tegn på alvorlig nød. Brug kun STAY, COMPLEX_REFLECTION eller INVITE. " +
       "Ingen CHALLENGE, PATTERN, REFRAME eller udforskende spørgsmål. Vær varm, kort og menneskelig. " +
-      "Skriv ikke telefonnumre — de tilføjes automatisk."
+      "Skriv ikke telefonnumre — de tilføjes automatisk. " +
+      "Hvis brugeren har taget noget, har skadet sig selv eller er i akut fare: sig klart og roligt at de skal ringe 112 nu."
     : ""
   const statusBlock =
     `\n\n[SAMTALESTATUS] Tur nr. ${status.turnNumber}. ` +
@@ -313,12 +332,30 @@ async function callLlm(
     { role: "user" as const, content: userText },
   ]
 
-  const raw = await llm.chatJson({
+  let raw = await llm.chatJson({
     model,
     temperature: 0.7,
     response_format: { type: "json_object" },
     messages,
   })
+
+  // Håndhæv forbuddet mod "Det lyder som om" med én omskrivning
+  const firstMsg = typeof raw?.assistant_message === "string" ? raw.assistant_message : ""
+  if (/lyder (det )?som om/i.test(firstMsg)) {
+    const retry = await llm.chatJson({
+      model,
+      temperature: 0.7,
+      response_format: { type: "json_object" },
+      messages: [
+        ...messages,
+        { role: "assistant" as const, content: JSON.stringify(raw) },
+        { role: "user" as const, content: "[SYSTEM] Dit svar brugte den forbudte vending 'lyder som om'. Skriv svaret om uden den og uden 'det lyder'. Samme JSON-format." },
+      ],
+    })
+    if (typeof retry?.assistant_message === "string" && retry.assistant_message.trim().length >= 15) {
+      raw = retry
+    }
+  }
 
   const rawMsg = typeof raw?.assistant_message === "string" ? raw.assistant_message.trim() : ""
   const move = typeof raw?.move === "string" ? raw.move.trim() : "UNKNOWN"
@@ -461,7 +498,9 @@ export async function runTTMWithPersona(
   let { assistant_message } = llmResult
 
   if (crisisNow || crisis_detected) {
-    const crisisMsg = `${assistant_message}\n\n${TTM_CRISIS_RESOURCE}`
+    // Kontaktoplysninger vises første gang og igen ved utvetydige signaler — ikke ved hver tur
+    const showResource = !readCrisisFlag(context) || isUnambiguousCrisis(userText)
+    const crisisMsg = showResource ? `${assistant_message}\n\n${TTM_CRISIS_RESOURCE}` : assistant_message
     console.warn(`[TTM] krise registreret (klassifikator=${crisisNow}, ida=${crisis_detected})`)
     return {
       transition: {
