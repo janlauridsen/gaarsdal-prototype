@@ -146,6 +146,24 @@ function readLastMove(context: AiCapabilityContext): string | null {
   return typeof v === "string" && v ? v : null
 }
 
+// Tæller korte/indholdsløse brugersvar i træk (inkl. den aktuelle besked)
+function isShortReply(text: string): boolean {
+  const t = text.trim().toLowerCase().replace(/[.!?…]+$/, "")
+  if (t.split(/\s+/).length <= 3) return true
+  return /^(ved ikke|jeg ved ikke|ok|okay|måske|nej|ja|tja|hmm+|det ved jeg ikke|ingenting|intet|ikke rigtig)$/.test(t)
+}
+
+function countShortReplies(transcript: Turn[], current: string): number {
+  if (!isShortReply(current)) return 0
+  let n = 1
+  for (let k = transcript.length - 1; k >= 0; k--) {
+    if (transcript[k].role !== "user") continue
+    if (!isShortReply(transcript[k].content)) break
+    n++
+  }
+  return n
+}
+
 function wantsNewTopic(text: string): boolean {
   return /\b(nyt|ny|andet|noget andet|new)\b/i.test(text)
 }
@@ -246,7 +264,16 @@ E) INVITE — Én sætning. Ingen spørgsmål. Brugeren bestemmer selv.
 F) QUESTION — Ét åbent spørgsmål. Maks hver anden tur. Aldrig to gange i træk.
 G) CHALLENGE — Peg på det der ikke stemmer. Kun i FASE 3+. Direkte og med respekt.
 
-REGEL: Mindst 2 ud af 3 svar slutter UDEN spørgsmål.
+REGEL: Mindst 2 ud af 3 svar slutter UDEN spørgsmål — UNDTAGEN når brugeren er passiv (se nedenfor).
+
+## PASSIV BRUGER — når samtalen går i stå
+
+Står der i [SAMTALESTATUS] at brugeren har givet flere korte svar i træk ("ok", "ved ikke", "måske", "nej"), så tager DU initiativet. Ellers går samtalen i stå.
+- Gør det let at svare: tilbyd to konkrete muligheder ("Er det mere træthed — eller mere uro?") eller et spørgsmål der kan besvares med ét ord eller et tal ("Hvis 1 er helt fint og 10 er rigtig tungt, hvor er du så i dag?").
+- Brug noget brugeren selv har nævnt som afsæt, hvis der er noget.
+- Sig aldrig "vi kan lade det stå" eller "du behøver ikke sige noget" mere end én gang i en samtale — det lukker i stedet for at åbne.
+- Er der stadig ingenting efter flere forsøg: anerkend kort at det kan være svært at komme i gang, og giv et konkret forslag til hvordan man kan begynde ("Du kan starte med bare ét ord for, hvordan i dag har været.").
+- Undtagelse: i krisetilstand gælder krisereglerne.
 
 ---
 
@@ -313,7 +340,7 @@ async function callLlm(
   llm: LlmClient,
   summaryBlocks: SummaryBlock[] = [],
   personaValues: PersonaValues | null = null,
-  status: { turnNumber: number; lastMove: string | null; crisisMode: boolean } = { turnNumber: 1, lastMove: null, crisisMode: false }
+  status: { turnNumber: number; lastMove: string | null; crisisMode: boolean; shortReplies: number } = { turnNumber: 1, lastMove: null, crisisMode: false, shortReplies: 0 }
 ): Promise<{ assistant_message: string; crisis_detected: boolean; topic: string; move: string; lang: string; personaDeltaRaw: unknown }> {
   const model = process.env.TTM_MODEL ?? defaultModel()
   const trimmed = trimTranscript(transcript)
@@ -330,7 +357,9 @@ async function callLlm(
   const statusBlock =
     `\n\n[SAMTALESTATUS] Tur nr. ${status.turnNumber}. ` +
     `Forrige move: ${status.lastMove ?? "ingen"}.` +
-    (status.lastMove === "QUESTION" ? " Du må IKKE vælge QUESTION denne tur." : "")
+    (status.shortReplies >= 2
+      ? ` Brugeren har givet ${status.shortReplies} korte svar i træk — brugeren er passiv: tag initiativet (se PASSIV BRUGER). Et let spørgsmål er tilladt.`
+      : status.lastMove === "QUESTION" ? " Du må IKKE vælge QUESTION denne tur." : "")
 
   // Komprimeret historik injiceres som første user+assistant par
   const historikPrefix: Array<{role: "user"|"assistant", content: string}> = []
@@ -512,6 +541,7 @@ export async function runTTMWithPersona(
   const llmResult = await callLlm(userText, transcript, score, llm, summaryBlocks, personaValues, {
     turnNumber: turnCount + 1,
     lastMove: readLastMove(context),
+    shortReplies: countShortReplies(transcript, userText),
     crisisMode,
   })
   const { crisis_detected, topic, move, lang, personaDeltaRaw } = llmResult
