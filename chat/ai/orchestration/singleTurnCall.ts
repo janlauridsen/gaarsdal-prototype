@@ -18,6 +18,7 @@ import {
   PromptMode,
   RelationalState,
 } from "../contracts/turnAnalysis"
+import { defaultModel } from "../models"
 
 type TranscriptTurn = { role: "user" | "assistant"; content: string }
 
@@ -741,7 +742,7 @@ export async function singleTurnCall(params: {
   let raw: Record<string, unknown> | null = null
   try {
     raw = await params.llm.chatJson({
-      model: params.modelOverride ?? process.env.HYPNO_MODEL ?? "gpt-4.1-mini",
+      model: params.modelOverride ?? process.env.HYPNO_MODEL ?? defaultModel(),
       temperature,
       response_format: { type: "json_object" },
       messages: [
