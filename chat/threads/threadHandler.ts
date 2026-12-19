@@ -20,6 +20,7 @@ import { newUuid } from "../utils/ids"
 import { isLobbyConversation, toLobbyConversationId, withThreadMeta } from "../utils/conversation"
 import { SESSION_TTL_SECONDS, PROFILE_TTL_SECONDS, MEMORY_TTL_SECONDS } from "../utils/ttl"
 import { nowMs } from "../utils/time"
+import { defaultModel } from "../ai/models"
 
 export type ThreadCreateInput = { type: "THREAD_CREATE"; mode: "normal" | "parenthesis" }
 export type ThreadSwitchInput = { type: "THREAD_SWITCH"; conversation_id: string }
@@ -182,7 +183,7 @@ async function buildAiGreeting(params: {
 
     const llm = createOpenAiCompatibleClient()
     const result = await llm.chatJson({
-      model: process.env.HYPNO_MODEL ?? "gpt-4.1-mini",
+      model: process.env.HYPNO_MODEL ?? defaultModel(),
       temperature: 0.6,
       response_format: { type: "json_object" },
       messages: [
