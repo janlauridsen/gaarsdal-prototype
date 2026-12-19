@@ -16,6 +16,7 @@ import { createOpenAiCompatibleClient } from "../../ai/provider"
 import { jobsTtlSeconds, writeJob } from "../store"
 import { JobRecordV1, EvidenceRefV1 } from "../types"
 import { nowMs } from "../../utils/time"
+import { defaultModel } from "../../ai/models"
 
 export type AnticipatePayload = {
   trigger_turn: number
@@ -49,7 +50,7 @@ async function llmSimulateAndInstruct(params: {
   conversation_goal_hypothesis: string | null
 } | null> {
   const llm = createOpenAiCompatibleClient()
-  const model = process.env.HYPNO_MODEL ?? "gpt-4.1-mini"
+  const model = process.env.HYPNO_MODEL ?? defaultModel()
 
   const withGoal = params.trigger_turn >= 2
 

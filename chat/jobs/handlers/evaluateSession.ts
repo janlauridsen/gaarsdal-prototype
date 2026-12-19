@@ -17,6 +17,7 @@ import { jobsTtlSeconds } from "../store"
 import { JobRecordV1 } from "../types"
 import type { EvaluateSessionPayload, SessionBehaviorV1 } from "../types"
 import { nowMs } from "../../utils/time"
+import { defaultModel } from "../../ai/models"
 
 const CURSORS = ["INIT", "CLASSIFY", "DONE"] as const
 type Cursor = typeof CURSORS[number]
@@ -39,7 +40,7 @@ async function llmClassifySession(params: {
   chatbotType: "standard" | "children" | "alcohol"
 }): Promise<ClassifyResult | null> {
   const llm = createOpenAiCompatibleClient()
-  const model = process.env.HYPNO_MODEL ?? "gpt-4.1-mini"
+  const model = process.env.HYPNO_MODEL ?? defaultModel()
 
   const domainNote =
     params.chatbotType === "children"

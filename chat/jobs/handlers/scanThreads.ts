@@ -5,6 +5,7 @@ import { readRawTurns } from "../../raw/store"
 import { jobsTtlSeconds, writeDraft, writeJob } from "../store"
 import { DraftV1, EvidenceRefV1, JobRecordV1, ScanThreadsPayload } from "../types"
 import { nowMs } from "../../utils/time"
+import { defaultModel } from "../../ai/models"
 
 type ThreadSummary = {
   conversation_id: string
@@ -215,7 +216,7 @@ async function llmSelectThreads(params: {
     `Vælg op til ${params.maxPick} conversation_id værdier fra TIDLIGERE samtaler. Undgå den aktive samtale, og foretræk tråde der reducerer gentagne spørgsmål.`
 
   const json = await llm.chatJson({
-    model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+    model: process.env.OPENAI_MODEL ?? defaultModel(),
     temperature: 0.2,
     response_format: { type: "json_object" },
     messages: [
@@ -257,7 +258,7 @@ async function llmBuildDraft(params: {
     "Antag IKKE facts der ikke fremgår tydeligt af uddragene."
 
   const json = await llm.chatJson({
-    model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+    model: process.env.OPENAI_MODEL ?? defaultModel(),
     temperature: 0.2,
     response_format: { type: "json_object" },
     messages: [

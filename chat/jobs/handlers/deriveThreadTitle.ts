@@ -4,6 +4,7 @@ import { readRawTurns } from "../../raw/store"
 import { jobsTtlSeconds } from "../store"
 import { DeriveThreadTitlePayload, JobRecordV1 } from "../types"
 import { nowMs } from "../../utils/time"
+import { defaultModel } from "../../ai/models"
 
 
 function asString(v: unknown): string {
@@ -42,7 +43,7 @@ async function deriveCandidate(params: {
 }): Promise<{ title: string; confidence: number } | null> {
   const llm = createOpenAiCompatibleClient()
   const json = await llm.chatJson({
-    model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+    model: process.env.OPENAI_MODEL ?? defaultModel(),
     temperature: 0.1,
     response_format: { type: "json_object" },
     messages: [
