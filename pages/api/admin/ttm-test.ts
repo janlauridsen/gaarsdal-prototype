@@ -10,6 +10,7 @@
 import type { NextApiRequest, NextApiResponse } from "next"
 import { ALL_TTM_TEST_CASES, type TtmTestCase } from "../../../tests/ttm/index"
 import { newUuid } from "../../../chat/utils/ids"
+import { defaultModel, openAiModelParams } from "../../../chat/ai/models"
 
 export const config = { maxDuration: 60 }
 
@@ -64,9 +65,10 @@ async function callLLM(systemPrompt: string, userPrompt: string, temperature = 0
       Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "gpt-4.1-mini",
+      model: defaultModel(),
+      ...openAiModelParams(defaultModel()),
       temperature,
-      max_tokens: maxTokens,
+      max_completion_tokens: maxTokens,
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt },
@@ -279,7 +281,7 @@ async function runOneTest(
     return {
       id: tc.id,
       description: tc.description,
-      model: modelOverride ?? process.env.TTM_MODEL ?? "gpt-4.1-mini",
+      model: modelOverride ?? process.env.TTM_MODEL ?? defaultModel(),
       passed: observation.passed,
       turns: transcript.length,
       passCriteria: observation.passCriteria,
@@ -332,7 +334,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       total: 1,
       passed: result.passed ? 1 : 0,
       failed: result.passed ? 0 : 1,
-      model: modelOverride ?? process.env.TTM_MODEL ?? "gpt-4.1-mini",
+      model: modelOverride ?? process.env.TTM_MODEL ?? defaultModel(),
       results: [result],
     })
   } catch (err) {
