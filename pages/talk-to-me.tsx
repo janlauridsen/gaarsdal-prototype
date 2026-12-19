@@ -88,7 +88,10 @@ function Landing({ onStart }: { onStart: () => void }) {
       <p style={{ fontSize: 16, color: C.textPrimary, lineHeight: 1.8, maxWidth: 380, margin: "0 0 8px", fontStyle: "italic" }}>
         "Mange der sidder over for mig, ved ikke helt hvorfor de er der. De bærer på noget — men har ikke haft nogen at sige det højt til."
       </p>
-      <p style={{ fontSize: 13, color: C.textMuted, margin: "0 0 32px", letterSpacing: "0.04em" }}>— Jan Gaarsdal</p>
+      <p style={{ fontSize: 13, color: C.textMuted, margin: "0 0 16px", letterSpacing: "0.04em" }}>— Jan Gaarsdal</p>
+      <p style={{ fontSize: 14, color: C.textPrimary, lineHeight: 1.7, maxWidth: 380, margin: "0 0 32px" }}>
+        Mine samtaler har vist mig, hvor meget det kan betyde bare at få lov at tænke højt. Den erfaring er udgangspunktet for Talk To Me.
+      </p>
 
       {/* Hvad er TTM — fold ud */}
       <div style={{ marginBottom: 36, width: "100%", maxWidth: 400 }}>
@@ -102,13 +105,14 @@ function Landing({ onStart }: { onStart: () => void }) {
         {showMore && (
           <div style={{ marginTop: 20, textAlign: "left", padding: "20px 24px", background: C.bgSurface, borderRadius: 12, border: `1px solid ${C.border}` }}>
             <p style={{ fontSize: 14, color: C.textPrimary, lineHeight: 1.8, margin: "0 0 14px" }}>
-              TTM er ikke terapi. Det er ikke coaching. Det er en samtale med Ida — en AI uden dagsorden, som husker hvad du har fortalt, hvis du giver lov.
+              <strong>Hvem er Ida?</strong> En AI-samtalepartner, som jeg har udviklet ud fra min erfaring som terapeut. Hun giver ikke råd og fortæller dig ikke, hvad du skal gøre. Hun lytter, spejler og stiller spørgsmål, så du selv kan finde ud af, hvad der er på spil.
             </p>
             <p style={{ fontSize: 14, color: C.textPrimary, lineHeight: 1.8, margin: "0 0 14px" }}>
-              Mange har ting på hjerte som de ikke rigtig kan tale med nogen om. Ikke fordi det er hemmeligt — men fordi det er svært at finde de rigtige ord, eller den rigtige stemning.
+              <strong>Hvad kan du tale om?</strong> Det der fylder — stort eller småt, uklart eller konkret. Du behøver ikke vide, hvad problemet er, før du begynder.
             </p>
             <p style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.75, margin: 0 }}>
-              Her er der tid. Ingen forkerte svar. Og næste gang du er her, husker vi hvad vi talte om.
+              <strong>Hvad sker der med det, du skriver?</strong> Ingen mennesker læser dine samtaler — heller ikke jeg. Du vælger selv, om samtalen gemmes, så Ida kan huske den næste gang, og du kan slette den når som helst.<br /><br />
+              <strong>Hvad Ida ikke er:</strong> Hun er ikke terapi og erstatter ikke behandling. Har du det meget svært eller tanker om at skade dig selv, så ring til Livslinien på 70 201 201, din læge eller lægevagten — eller 112 ved akut fare.
             </p>
           </div>
         )}
@@ -280,7 +284,7 @@ function ConsentBanner({ onConsent, manageMode = false, onClose }: {
             <button onClick={() => onConsent(365)} style={chipStyle("ghost")}>1 år</button>
           </div>
           <div style={{ fontSize: 11, color: C.textMuted, marginTop: 8, lineHeight: 1.55 }}>
-            Ved at vælge gemme giver du udtrykkeligt samtykke til behandling af sundhedsrelaterede oplysninger (GDPR art. 9). Data deles ikke og bruges ikke til træning.
+            Ved at vælge at gemme giver du udtrykkeligt samtykke til behandling af sundhedsrelaterede oplysninger (GDPR art. 9). Ingen mennesker læser samtalerne – heller ikke Jan. For at Ida kan svare, behandles dine beskeder af vores AI-leverandør (OpenAI); de bruges ikke til træning. Vælger du "Kun denne samtale", slettes den automatisk efter 2 timer. Undlad gerne navne og andre oplysninger, der kan identificere dig.
           </div>
         </>
       )}

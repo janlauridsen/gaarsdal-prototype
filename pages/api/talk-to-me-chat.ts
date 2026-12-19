@@ -121,6 +121,8 @@ export default async function handler(
   }
 
   const canPersist = consentAllowsPersistence(consentRecord)
+  // "Kun denne samtale" (retentionDays 0): gem midlertidigt (2 timer), så Ida husker samtalen undervejs
+  const canStore = canPersist || consentRecord?.allowed === true
   const ttlSeconds = consentRecord ? consentTtlSeconds(consentRecord) : SESSION_TTL_SECONDS
 
   // ── Conversation ID ─────────────────────────────────────────────────────────
@@ -148,7 +150,7 @@ export default async function handler(
   }
 
   // ── State ───────────────────────────────────────────────────────────────────
-  let state = canPersist ? await readConversationState(conversationId) : null
+  let state = canStore ? await readConversationState(conversationId) : null
   const isReturning = state !== null && ((state.meta["ttm.turn_count"]?.value as number) ?? 0) > 0
 
   if (!state) {
@@ -235,9 +237,11 @@ export default async function handler(
   }
 
   // ── Persist ─────────────────────────────────────────────────────────────────
-  if (canPersist) {
+  if (canStore) {
     await writeConversationState(nextState, ttlSeconds).catch(() => {})
     await writePersonaState(conversationId, personaState, ttlSeconds).catch(() => {})
+  }
+  if (canPersist) {
 
     // Skriv til TTM-index så admin kan hente samtalen
     try {

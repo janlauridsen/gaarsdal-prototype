@@ -109,7 +109,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const redis = getRedisClient()
   if (!redis) return res.status(503).json({ error: "Redis ikke tilgængelig" })
 
-  const ids = (conversation_ids as unknown[]).filter((id): id is string => typeof id === "string").slice(0, 200)
+  // TTM-samtaler (ttm:*) udleveres aldrig via admin (fortrolighed)
+  const ids = (conversation_ids as unknown[])
+    .filter((id): id is string => typeof id === "string" && !id.startsWith("ttm:"))
+    .slice(0, 200)
 
   const results: StateSummary[] = []
   for (const id of ids) {

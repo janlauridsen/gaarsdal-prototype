@@ -134,13 +134,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         started_at: firstTs ?? new Date(fromMs).toISOString(),
         turn_count: typeof turnCount === "number" ? turnCount : 0,
         score: typeof score === "number" ? score : null,
-        last_topic: typeof lastTopic === "string" && lastTopic ? lastTopic : null,
+        // Indhold og emne vises bevidst ikke i admin (fortrolighed, jf. samtykketeksten)
+        last_topic: null,
         ritual_stage: typeof ritualStage === "string" ? ritualStage : "q1",
-        transcript: Array.isArray(transcript)
-          ? transcript.filter((t: any) =>
-              t && (t.role === "user" || t.role === "assistant") && typeof t.content === "string"
-            )
-          : [],
+        transcript: [],
       })
     }
 
