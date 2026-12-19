@@ -1,3 +1,4 @@
+import { defaultModel, openAiModelParams } from '../../chat/ai/models';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
@@ -266,8 +267,9 @@ Du kender nu huset, området og alle oplevelser grundigt. Svar venligt og præci
         'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        max_tokens: 1000,
+        model: defaultModel(),
+        ...openAiModelParams(defaultModel()),
+        max_completion_tokens: 1000,
         messages: [{ role: 'system', content: SYSTEM }, ...messages]
       })
     });
