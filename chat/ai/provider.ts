@@ -1,4 +1,5 @@
 import { LlmChatInput, LlmClient } from "./types"
+import { openAiModelParams } from "./models"
 
 function safeJsonParse(content: string): Record<string, unknown> | null {
   try {
@@ -29,16 +30,31 @@ async function callOpenAiCompatible(input: LlmChatInput): Promise<Record<string,
   }
 
   const baseUrl = process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1"
-  let response: Response
-  try {
-    response = await fetch(`${baseUrl}/chat/completions`, {
+  const send = (payload: Record<string, unknown>) =>
+    fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify(input),
+      body: JSON.stringify(payload),
     })
+
+  // reasoning_effort tilføjes kun for GPT-5/GPT-6-modeller (se models.ts)
+  const payload: Record<string, unknown> = { ...input, ...openAiModelParams(input.model) }
+
+  let response: Response
+  try {
+    response = await send(payload)
+    // Nogle reasoning-modeller afviser temperature: prøv én gang igen uden
+    if (response.status === 400) {
+      const errBody = await response.clone().text().catch(() => "")
+      if (/temperature/i.test(errBody)) {
+        console.warn(`[LLM] callOpenAiCompatible: model=${input.model} afviser temperature – prøver uden`)
+        const { temperature: _omit, ...withoutTemp } = payload
+        response = await send(withoutTemp)
+      }
+    }
   } catch (err) {
     console.error("[LLM] callOpenAiCompatible: fetch fejlede", String(err))
     return null
