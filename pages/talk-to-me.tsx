@@ -102,7 +102,7 @@ function Landing({ onStart }: { onStart: () => void }) {
         {showMore && (
           <div style={{ marginTop: 20, textAlign: "left", padding: "20px 24px", background: C.bgSurface, borderRadius: 12, border: `1px solid ${C.border}` }}>
             <p style={{ fontSize: 14, color: C.textPrimary, lineHeight: 1.8, margin: "0 0 14px" }}>
-              TTM er ikke terapi. Det er ikke coaching. Det er en samtale med en der ikke har en dagsorden — og som husker hvad du har fortalt.
+              TTM er ikke terapi. Det er ikke coaching. Det er en samtale med Ida — en AI uden dagsorden, som husker hvad du har fortalt, hvis du giver lov.
             </p>
             <p style={{ fontSize: 14, color: C.textPrimary, lineHeight: 1.8, margin: "0 0 14px" }}>
               Mange har ting på hjerte som de ikke rigtig kan tale med nogen om. Ikke fordi det er hemmeligt — men fordi det er svært at finde de rigtige ord, eller den rigtige stemning.
@@ -133,6 +133,10 @@ function Landing({ onStart }: { onStart: () => void }) {
 
       <p style={{ fontSize: 15, color: C.textPrimary, lineHeight: 1.7, maxWidth: 340, margin: "0 0 32px", fontStyle: "italic" }}>
         Et sted at tænke højt — uden at skulle have svarene klar.
+      </p>
+
+      <p style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.6, maxWidth: 340, margin: "-16px 0 28px" }}>
+        Du taler med Ida, en AI-samtalepartner – ikke med Jan og ikke med et menneske.
       </p>
 
       <button

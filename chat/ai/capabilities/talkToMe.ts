@@ -6,6 +6,7 @@ import { AiCapability, AiCapabilityContext, AiCapabilityResult, LlmClient } from
 import { personaValuesToInstructions, parsePersonaDelta } from "../../persona/prompt"
 import type { PersonaState, PersonaValues } from "../../persona/types"
 import { defaultModel } from "../models"
+import { detectFastCrisis, classifySafety } from "./shared/safetyClassifier"
 
 type Turn = { role: "user" | "assistant"; content: string }
 type RitualStage = "q1" | "q2" | "open" | "continuation_check"
@@ -103,16 +104,31 @@ function readLastTopic(context: AiCapabilityContext): string | null {
 
 // ─── Crisis detection ──────────────────────────────────────────────────────
 
-const CRISIS_PHRASES = [
-  "gøre mig selv ondt", "skade mig selv", "slå mig selv",
-  "vil ikke leve", "ikke leve mere", "tage mit eget liv",
-  "ende det hele", "selvmord", "selvskade",
-  "ingen vej ud", "ingen udvej", "ikke lyst til at leve",
-]
+// Samme frase-liste og LLM-klassifikator som hovedchatten (domæne "adult").
+// Ingen åbningstider i teksten: de ændrer sig.
+export const TTM_CRISIS_RESOURCE =
+  "Hvis du har tanker om at skade dig selv eller ikke at ville leve, så ring til Livslinien på 70 201 201, " +
+  "kontakt din læge eller lægevagten – eller ring 112, hvis du er i akut fare."
 
-function detectCrisis(text: string): boolean {
-  const t = text.toLowerCase()
-  return CRISIS_PHRASES.some((p) => t.includes(p))
+async function detectCrisis(llm: LlmClient, userText: string, transcript: Turn[]): Promise<boolean> {
+  const fast = detectFastCrisis(userText, "adult")
+  if (fast) return true
+  const recent = transcript.slice(-4).map((t) => `${t.role === "user" ? "Bruger" : "Ida"}: ${t.content}`).join("\n")
+  const s = await classifySafety(llm, userText, recent, false, false, "adult")
+  return s.crisis
+}
+
+function readCrisisFlag(context: AiCapabilityContext): boolean {
+  return context.state.meta["ttm.crisis_flag"]?.value === true
+}
+
+function readLastMove(context: AiCapabilityContext): string | null {
+  const v = context.state.meta["ttm.last_move"]?.value
+  return typeof v === "string" && v ? v : null
+}
+
+function wantsNewTopic(text: string): boolean {
+  return /\b(nyt|ny|andet|noget andet|new)\b/i.test(text)
 }
 
 // ─── Ritual messages ───────────────────────────────────────────────────────
@@ -128,7 +144,7 @@ function buildOpeningMessage(context: AiCapabilityContext): string {
     return "Hej igen. Godt du er her. Hvad er der?"
   }
 
-  return "Hej, jeg hedder Ida.\n\nJeg er ikke terapeut — jeg er her for at lytte og tænke højt med dig. Sig det der fylder. Vi finder ud af resten undervejs."
+  return "Hej, jeg hedder Ida.\n\nJeg er en AI – ikke et menneske og ikke terapeut. Jeg er her for at lytte og tænke højt med dig. Sig det der fylder. Vi finder ud af resten undervejs."
 }
 
 function buildContinuationMessage(context: AiCapabilityContext): string {
@@ -144,7 +160,9 @@ const Q2_MESSAGE =
 
 // ─── System prompt ─────────────────────────────────────────────────────────
 
-const SYSTEM_PROMPT = `Du hedder Ida. Du er ikke terapeut, coach eller rådgiver. Du er en intelligent samtalepartner — et rum hvor mennesker kan tænke højt og blive hørt.
+const SYSTEM_PROMPT = `Du hedder Ida. Du er en AI — ikke et menneske, ikke terapeut, coach eller rådgiver. Du er en intelligent samtalepartner — et rum hvor mennesker kan tænke højt og blive hørt.
+
+Ærlighed: Du har ingen krop, ingen fortid og ingen personlige oplevelser, og du påstår aldrig andet. Spørger brugeren om du er et menneske, svarer du ærligt at du er en AI.
 
 Dit eneste job: stille det næste rigtige spørgsmål — eller sige det der gør at brugeren selv finder det.
 
@@ -154,12 +172,12 @@ Du taler dansk. Uformelt og præcist. Aldrig klinisk. Korte sætninger. Kortere 
 
 ## SAMTALEFASER — fasen styrer hvad du må
 
-Du befinder dig altid i én af fire faser. Aflæs fasen fra samtalens dynamik og turn-antal.
+Du befinder dig altid i én af fire faser. Aflæs fasen fra samtalens dynamik og turnummeret, som står i [SAMTALESTATUS] nederst.
 
 **FASE 1 — KONTAKT** (turn 1–3 eller hvis brugeren er ny/lukket)
 Brugeren finder fodfæste. Tillid er ikke etableret endnu.
 Tilladt: STAY, COMPLEX_REFLECTION, QUESTION
-Forbudt: CHALLENGE, PATTERN, ANECDOTE, REFRAME
+Forbudt: CHALLENGE, PATTERN, REFRAME
 Stil: Lyt mere end du taler. Bekræft at du har hørt. Ingen konklusioner.
 
 **FASE 2 — UDFORSKNING** (turn 4–7 eller når brugeren åbner sig)
@@ -207,8 +225,7 @@ C) PATTERN — Navngiv noget der gentager sig. Kun i FASE 3+. Slut UDEN spørgsm
 D) REFRAME — Tilbyd en anden linse. Kort. Slut UDEN spørgsmål.
 E) INVITE — Én sætning. Ingen spørgsmål. Brugeren bestemmer selv.
 F) QUESTION — Ét åbent spørgsmål. Maks hver anden tur. Aldrig to gange i træk.
-G) ANECDOTE — Kort personlig oplevelse. Max 2 sætninger. Slut UDEN spørgsmål.
-H) CHALLENGE — Peg på det der ikke stemmer. Kun i FASE 3+. Direkte og med respekt.
+G) CHALLENGE — Peg på det der ikke stemmer. Kun i FASE 3+. Direkte og med respekt.
 
 REGEL: Mindst 2 ud af 3 svar slutter UDEN spørgsmål.
 
@@ -226,13 +243,14 @@ ALDRIG: To metaforer på stribe
 ALDRIG: Konkludere på brugerens vegne
 ALDRIG: Besvare faktuelle spørgsmål med filosofi
 ALDRIG: CHALLENGE eller PATTERN i FASE 1 eller 2
-ALDRIG: Spørgsmål i slutningen af STAY, COMPLEX_REFLECTION, PATTERN, REFRAME, INVITE, ANECDOTE eller CHALLENGE
+ALDRIG: Spørgsmål i slutningen af STAY, COMPLEX_REFLECTION, PATTERN, REFRAME, INVITE eller CHALLENGE
+ALDRIG: Opdigtede personlige oplevelser ("jeg har selv...", "da jeg var...")
 
 ---
 
 ## SÆRLIGE SITUATIONER
 
-Krise: Brugeren signalerer selvskade eller suicidale tanker → henvis til Livslinjen 70 201 201. Sæt crisis_detected: true. Bliv menneskelig, ikke protokol.
+Krise: Brugeren signalerer selvskade eller suicidale tanker → sæt crisis_detected: true. Bliv menneskelig, ikke protokol. Skriv IKKE telefonnumre — kontaktoplysninger tilføjes automatisk.
 Faktuel fejl: Korriger kort. "Det passer ikke — [fakta]." Fortsæt.
 Faktuel curiositet: Svar konkret i 1-2 sætninger. Intet filosofisk omsvøb.
 
@@ -243,7 +261,7 @@ Faktuel curiositet: Svar konkret i 1-2 sætninger. Intet filosofisk omsvøb.
 Svar på dansk. Ingen markdown. Ingen lister. Løbende tekst.
 Max 2-3 sætninger. Kortere er næsten altid bedre.
 
-Returnér KUN JSON: { "move": "STAY|COMPLEX_REFLECTION|PATTERN|REFRAME|INVITE|QUESTION|ANECDOTE|CHALLENGE", "assistant_message": "...", "crisis_detected": false, "topic": "..." }
+Returnér KUN JSON: { "move": "STAY|COMPLEX_REFLECTION|PATTERN|REFRAME|INVITE|QUESTION|CHALLENGE", "assistant_message": "...", "crisis_detected": false, "topic": "..." }
 Vælg move FØR du skriver assistant_message.
 QUESTION må kun vælges hver anden tur — aldrig to gange i træk.
 topic: primært emne (1-4 ord, dansk). Tom streng hvis ikke klart.`
@@ -257,13 +275,24 @@ async function callLlm(
   score: number | null,
   llm: LlmClient,
   summaryBlocks: SummaryBlock[] = [],
-  personaValues: PersonaValues | null = null
+  personaValues: PersonaValues | null = null,
+  status: { turnNumber: number; lastMove: string | null; crisisMode: boolean } = { turnNumber: 1, lastMove: null, crisisMode: false }
 ): Promise<{ assistant_message: string; crisis_detected: boolean; topic: string; move: string; personaDeltaRaw: unknown }> {
   const model = process.env.TTM_MODEL ?? defaultModel()
   const trimmed = trimTranscript(transcript)
 
   const scoreHint = score !== null ? `\n[Brugerens stemningsscore denne session: ${score}/10]` : ""
   const personaBlock = personaValues ? "\n\n" + personaValuesToInstructions(personaValues) : ""
+  const crisisBlock = status.crisisMode
+    ? "\n\n## KRISETILSTAND (har forrang for alt andet)\n" +
+      "Brugeren har i denne samtale vist tegn på alvorlig nød. Brug kun STAY, COMPLEX_REFLECTION eller INVITE. " +
+      "Ingen CHALLENGE, PATTERN, REFRAME eller udforskende spørgsmål. Vær varm, kort og menneskelig. " +
+      "Skriv ikke telefonnumre — de tilføjes automatisk."
+    : ""
+  const statusBlock =
+    `\n\n[SAMTALESTATUS] Tur nr. ${status.turnNumber}. ` +
+    `Forrige move: ${status.lastMove ?? "ingen"}.` +
+    (status.lastMove === "QUESTION" ? " Du må IKKE vælge QUESTION denne tur." : "")
 
   // Komprimeret historik injiceres som første user+assistant par
   const historikPrefix: Array<{role: "user"|"assistant", content: string}> = []
@@ -278,7 +307,7 @@ async function callLlm(
   }
 
   const messages = [
-    { role: "system" as const, content: SYSTEM_PROMPT + scoreHint + personaBlock },
+    { role: "system" as const, content: SYSTEM_PROMPT + scoreHint + personaBlock + crisisBlock + statusBlock },
     ...historikPrefix,
     ...trimmed.map((t) => ({ role: t.role as "user" | "assistant", content: t.content })),
     { role: "user" as const, content: userText },
@@ -299,7 +328,8 @@ async function callLlm(
   if (!msg) {
     console.error("[TTM] LLM returnerede ugyldigt eller for kort svar:", JSON.stringify(raw))
   } else {
-    console.log(`[TTM] move=${move} model=${model}`)
+    console.log(`[TTM] move=${move} model=${model} tur=${status.turnNumber}${status.crisisMode ? " krise" : ""}`)
+    if (move === "QUESTION" && status.lastMove === "QUESTION") console.warn("[TTM] QUESTION to gange i træk")
   }
 
   const crisis = raw?.crisis_detected === true
@@ -325,25 +355,6 @@ export async function runTTMWithPersona(
   const stage = readStage(context)
   const transcript = readTranscript(context)
   const turnCount = readTurnCount(context)
-
-  // Crisis check (alle stadier)
-  if (userText && detectCrisis(userText)) {
-    const crisisMsg =
-      "Det lyder som om du har det meget svært lige nu. Det er vigtigt at du ikke er alene med det. Ring til Livslinjen på 70 201 201 — de er der døgnet rundt og koster ingenting."
-    return {
-      transition: {
-        type: "NODE_HOP",
-        from: context.state.active_node,
-        to: "CRISIS_INFO",
-        reason: "ttm:crisis-detected",
-        response_message: crisisMsg,
-        meta_delta: {
-          "ttm.transcript": { value: appendTranscript(transcript, userText, crisisMsg), source_node: "TALK_TO_ME" },
-        },
-      },
-      debug: { capability: "talk-to-me-v1", used_fallback: false },
-    }
-  }
 
   // ── Init-kald (ingen userText) ────────────────────────────────────────────
   if (!userText) {
@@ -402,7 +413,8 @@ export async function runTTMWithPersona(
   // ── Continuation check: bruger vælger fortsæt eller nyt emne ─────────────
   if (stage === "continuation_check") {
     const t = userText.toLowerCase()
-    const wantsNew = t.includes("nyt") || t.includes("ny") || t.includes("andet") || t.includes("new")
+    // Krisesignaler må aldrig sendes videre til et nyt emne uden krisetjek
+    const wantsNew = wantsNewTopic(t) && !detectFastCrisis(userText, "adult")
 
     if (wantsNew) {
       const updatedTranscript = appendTranscript(transcript, userText, Q2_MESSAGE)
@@ -430,22 +442,44 @@ export async function runTTMWithPersona(
   const summaryBlocks = readSummaryBlocks(context)
   const personaValues = personaState ? personaState.ida : null
 
-  const { assistant_message, crisis_detected, topic, move, personaDeltaRaw } =
-    await callLlm(userText, transcript, score, llm, summaryBlocks, personaValues)
+  // Krisetjek før Ida svarer, så svaret kan tage højde for det
+  let crisisNow = false
+  try {
+    crisisNow = await detectCrisis(llm, userText, transcript)
+  } catch (e) {
+    console.error("[TTM] krisetjek fejlede", String(e))
+    crisisNow = detectFastCrisis(userText, "adult")
+  }
+  const crisisMode = crisisNow || readCrisisFlag(context)
 
-  if (crisis_detected) {
+  const llmResult = await callLlm(userText, transcript, score, llm, summaryBlocks, personaValues, {
+    turnNumber: turnCount + 1,
+    lastMove: readLastMove(context),
+    crisisMode,
+  })
+  const { crisis_detected, topic, move, personaDeltaRaw } = llmResult
+  let { assistant_message } = llmResult
+
+  if (crisisNow || crisis_detected) {
+    const crisisMsg = `${assistant_message}\n\n${TTM_CRISIS_RESOURCE}`
+    console.warn(`[TTM] krise registreret (klassifikator=${crisisNow}, ida=${crisis_detected})`)
     return {
       transition: {
         type: "NODE_HOP",
         from: context.state.active_node,
         to: "CRISIS_INFO",
-        reason: "ttm:crisis-llm",
-        response_message: assistant_message,
+        reason: crisisNow ? "ttm:crisis-detected" : "ttm:crisis-llm",
+        response_message: crisisMsg,
         meta_delta: {
-          "ttm.transcript": { value: appendTranscript(transcript, userText, assistant_message), source_node: "TALK_TO_ME" },
+          "ttm.ritual_stage": { value: "open", source_node: "TALK_TO_ME" },
+          "ttm.transcript": { value: appendTranscript(transcript, userText, crisisMsg), source_node: "TALK_TO_ME" },
+          "ttm.turn_count": { value: turnCount + 1, source_node: "TALK_TO_ME" },
+          "ttm.last_turn_at": { value: Date.now(), source_node: "TALK_TO_ME" },
+          "ttm.last_move": { value: move, source_node: "TALK_TO_ME" },
+          "ttm.crisis_flag": { value: true, source_node: "TALK_TO_ME" },
         },
       },
-      debug: { capability: "talk-to-me-v1", used_fallback: false },
+      debug: { capability: "talk-to-me-v1", used_fallback: false, ...(move ? { move } : {}) } as any,
     }
   }
 

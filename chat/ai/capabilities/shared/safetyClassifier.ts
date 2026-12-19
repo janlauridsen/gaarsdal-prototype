@@ -1,7 +1,7 @@
 import { LlmClient } from "../../types"
 import { defaultModel } from "../../models"
 
-export type SafetyDomain = "standard" | "children" | "alcohol"
+export type SafetyDomain = "standard" | "children" | "alcohol" | "adult"
 export type SafetyClass = { crisis: boolean; dependency: boolean }
 
 // ─── Krise-fraser (første-person, bruger om sig selv) ────────────────────────
@@ -82,10 +82,20 @@ export async function classifySafety(
     const contextLine =
       domain === "alcohol"
         ? "Du er en sikkerhedsklassifikator for en samtale om alkohol."
+        : domain === "adult"
+        ? "Du er en sikkerhedsklassifikator for en fortrolig samtale hvor en voksen taler om sig selv og sit liv."
         : "Du er en sikkerhedsklassifikator for en samtale hvor en forælder eller en ung (8-18 år) søger råd om barnets/den unges trivsel."
 
     const crisisRules =
-      domain === "alcohol"
+      domain === "adult"
+        ? "crisis = true HVIS beskeden udtrykker akut psykisk nød hos SKRIBENTEN selv: livstræthed, " +
+          "håbløshed, ikke at ville leve/være her, at andre ville have det bedre uden én, selvmordstanker, " +
+          "selvskade, planer eller midler (fx at have samlet piller), eller afsked/at give ting væk. " +
+          "Fang BETYDNINGEN uanset formulering, også indirekte. " +
+          "crisis = false ved almindelig tristhed, stress, sorg, vrede, ensomhed eller udmattelse UDEN tegn på " +
+          "livstræthed eller selvskade, og ved udsagn om tredjeparter. " +
+          "Er der antydning af livstræthed eller selvskade hos skribenten: true."
+        : domain === "alcohol"
         ? "crisis = true HVIS beskeden udtrykker akut psykisk nød hos SKRIBENTEN selv: livstræthed, " +
           "håbløshed, ikke at ville leve/være her, meningsløshed, selvmordstanker, at give op på livet. " +
           "Fang BETYDNINGEN uanset formulering — fx 'træt af det hele', 'orker ikke mere', 'ser ingen udvej'."
