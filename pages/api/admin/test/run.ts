@@ -14,6 +14,7 @@
 import type { NextApiRequest, NextApiResponse } from "next"
 import { ALL_TEST_CASES, type TestCase } from "../../../../tests"
 import { getRedisClient } from "../../../../chat/persistence/redis"
+import { defaultModel, openAiModelParams } from "../../../../chat/ai/models"
 
 export const config = { maxDuration: 60 }
 
@@ -75,9 +76,10 @@ async function callLLM(systemPrompt: string, userPrompt: string, temperature = 0
       Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "gpt-4o-mini",
+      model: defaultModel(),
+      ...openAiModelParams(defaultModel()),
       temperature,
-      max_tokens: maxTokens,
+      max_completion_tokens: maxTokens,
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt },
