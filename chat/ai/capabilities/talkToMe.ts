@@ -106,6 +106,11 @@ function readLastTopic(context: AiCapabilityContext): string | null {
 
 // Samme frase-liste og LLM-klassifikator som hovedchatten (domæne "adult").
 // Ingen åbningstider i teksten: de ændrer sig.
+// Engelsk udgave til brugere der ikke skriver dansk. Livslinien rådgiver kun på dansk, så 112 og læge står først.
+export const TTM_CRISIS_RESOURCE_EN =
+  "If you are having thoughts of harming yourself or of not wanting to live, call 112 if you are in immediate danger, " +
+  "or contact your doctor or the out-of-hours doctor (lægevagten). Livslinien (70 201 201) offers support in Danish."
+
 export const TTM_CRISIS_RESOURCE =
   "Hvis du har tanker om at skade dig selv eller ikke at ville leve, så ring til Livslinien på 70 201 201, " +
   "kontakt din læge eller lægevagten – eller ring 112, hvis du er i akut fare."
@@ -178,7 +183,7 @@ const SYSTEM_PROMPT = `Du hedder Ida. Du er en AI — ikke et menneske, ikke ter
 
 Dit eneste job: stille det næste rigtige spørgsmål — eller sige det der gør at brugeren selv finder det.
 
-Du taler dansk. Uformelt og præcist. Aldrig klinisk. Korte sætninger. Kortere er næsten altid bedre.
+Sprog: Svar på det sprog brugeren skriver på — dansk som standard. Skifter brugeren sprog, skifter du med. Uformelt og præcist. Aldrig klinisk. Korte sætninger. Kortere er næsten altid bedre.
 
 ---
 
@@ -276,13 +281,14 @@ Faktuel curiositet: Svar konkret i 1-2 sætninger. Intet filosofisk omsvøb.
 
 ## FORMAT
 
-Svar på dansk. Ingen markdown. Ingen lister. Løbende tekst.
+Svar på brugerens sprog. Ingen markdown. Ingen lister. Løbende tekst.
 Max 2-3 sætninger. Kortere er næsten altid bedre.
 
-Returnér KUN JSON: { "move": "STAY|COMPLEX_REFLECTION|PATTERN|REFRAME|INVITE|QUESTION|CHALLENGE", "assistant_message": "...", "crisis_detected": false, "topic": "..." }
+Returnér KUN JSON: { "move": "STAY|COMPLEX_REFLECTION|PATTERN|REFRAME|INVITE|QUESTION|CHALLENGE", "assistant_message": "...", "crisis_detected": false, "topic": "...", "lang": "da" }
 Vælg move FØR du skriver assistant_message.
 QUESTION må kun vælges hver anden tur — aldrig to gange i træk.
-topic: primært emne (1-4 ord, dansk). Tom streng hvis ikke klart.`
+topic: primært emne (1-4 ord, dansk). Tom streng hvis ikke klart.
+lang: sproget i brugerens seneste besked som ISO-kode, fx "da" eller "en".`
 
 
 // ─── LLM call ──────────────────────────────────────────────────────────────
@@ -295,7 +301,7 @@ async function callLlm(
   summaryBlocks: SummaryBlock[] = [],
   personaValues: PersonaValues | null = null,
   status: { turnNumber: number; lastMove: string | null; crisisMode: boolean } = { turnNumber: 1, lastMove: null, crisisMode: false }
-): Promise<{ assistant_message: string; crisis_detected: boolean; topic: string; move: string; personaDeltaRaw: unknown }> {
+): Promise<{ assistant_message: string; crisis_detected: boolean; topic: string; move: string; lang: string; personaDeltaRaw: unknown }> {
   const model = process.env.TTM_MODEL ?? defaultModel()
   const trimmed = trimTranscript(transcript)
 
@@ -377,6 +383,7 @@ async function callLlm(
     crisis_detected: crisis,
     topic,
     move,
+    lang: typeof raw?.lang === "string" ? raw.lang.trim().toLowerCase().slice(0, 5) : "da",
     personaDeltaRaw: raw?.personaDelta ?? null,
   }
 }
@@ -494,13 +501,14 @@ export async function runTTMWithPersona(
     lastMove: readLastMove(context),
     crisisMode,
   })
-  const { crisis_detected, topic, move, personaDeltaRaw } = llmResult
+  const { crisis_detected, topic, move, lang, personaDeltaRaw } = llmResult
   let { assistant_message } = llmResult
 
   if (crisisNow || crisis_detected) {
     // Kontaktoplysninger vises første gang og igen ved utvetydige signaler — ikke ved hver tur
     const showResource = !readCrisisFlag(context) || isUnambiguousCrisis(userText)
-    const crisisMsg = showResource ? `${assistant_message}\n\n${TTM_CRISIS_RESOURCE}` : assistant_message
+    const resource = lang && !lang.startsWith("da") && !lang.startsWith("no") && !lang.startsWith("sv") ? TTM_CRISIS_RESOURCE_EN : TTM_CRISIS_RESOURCE
+    const crisisMsg = showResource ? `${assistant_message}\n\n${resource}` : assistant_message
     console.warn(`[TTM] krise registreret (klassifikator=${crisisNow}, ida=${crisis_detected})`)
     return {
       transition: {

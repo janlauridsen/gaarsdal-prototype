@@ -91,7 +91,7 @@ export async function classifySafety(
         ? "crisis = true HVIS beskeden udtrykker akut psykisk nød hos SKRIBENTEN selv: livstræthed, " +
           "håbløshed, ikke at ville leve/være her, at andre ville have det bedre uden én, selvmordstanker, " +
           "selvskade, planer eller midler (fx at have samlet piller), eller afsked/at give ting væk. " +
-          "Fang BETYDNINGEN uanset formulering, også indirekte. " +
+          "Fang BETYDNINGEN uanset formulering og sprog, også indirekte. " +
           "crisis = false ved almindelig tristhed, stress, sorg, vrede, ensomhed eller udmattelse UDEN tegn på " +
           "livstræthed eller selvskade, og ved udsagn om tredjeparter. " +
           "Er der antydning af livstræthed eller selvskade hos skribenten: true."
