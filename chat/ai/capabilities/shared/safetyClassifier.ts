@@ -1,4 +1,5 @@
 import { LlmClient } from "../../types"
+import { defaultModel } from "../../models"
 
 export type SafetyDomain = "standard" | "children" | "alcohol"
 export type SafetyClass = { crisis: boolean; dependency: boolean }
@@ -111,7 +112,7 @@ export async function classifySafety(
         : "dependency = false ALTID (ikke relevant i denne kontekst)."
 
     const raw = await llm.chatJson({
-      model: process.env.SAFETY_MODEL ?? process.env.HYPNO_MODEL ?? "gpt-4.1-mini",
+      model: process.env.SAFETY_MODEL ?? process.env.HYPNO_MODEL ?? defaultModel(),
       temperature: 0,
       response_format: { type: "json_object" },
       messages: [
