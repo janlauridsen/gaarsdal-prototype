@@ -16,6 +16,7 @@ import { readUserProfile } from "../memory/store"
 import { MEMORY_TTL_SECONDS } from "../utils/ttl"
 import { nowMs } from "../utils/time"
 import crypto from "crypto"
+import { defaultModel } from "../ai/models"
 
 type ProcessBatchResult = {
   processed: number
@@ -26,7 +27,7 @@ type ProcessBatchResult = {
 }
 
 function getJsonModel(): string {
-  return process.env.OPENAI_MODEL_JSON ?? "gpt-4o-mini"
+  return process.env.OPENAI_MODEL_JSON ?? defaultModel()
 }
 
 // Stable fact_id based on episode + key — prevents duplicates across job runs
