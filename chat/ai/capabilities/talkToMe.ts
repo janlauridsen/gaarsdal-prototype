@@ -5,6 +5,7 @@
 import { AiCapability, AiCapabilityContext, AiCapabilityResult, LlmClient } from "../types"
 import { personaValuesToInstructions, parsePersonaDelta } from "../../persona/prompt"
 import type { PersonaState, PersonaValues } from "../../persona/types"
+import { defaultModel } from "../models"
 
 type Turn = { role: "user" | "assistant"; content: string }
 type RitualStage = "q1" | "q2" | "open" | "continuation_check"
@@ -258,7 +259,7 @@ async function callLlm(
   summaryBlocks: SummaryBlock[] = [],
   personaValues: PersonaValues | null = null
 ): Promise<{ assistant_message: string; crisis_detected: boolean; topic: string; move: string; personaDeltaRaw: unknown }> {
-  const model = process.env.TTM_MODEL ?? "gpt-4.1-mini"
+  const model = process.env.TTM_MODEL ?? defaultModel()
   const trimmed = trimTranscript(transcript)
 
   const scoreHint = score !== null ? `\n[Brugerens stemningsscore denne session: ${score}/10]` : ""
@@ -465,7 +466,7 @@ export async function runTTMWithPersona(
         "ttm.turn_count": { value: newTurnCount, source_node: "TALK_TO_ME" },
         "ttm.last_turn_at": { value: Date.now(), source_node: "TALK_TO_ME" },
         "ttm.last_move": { value: move, source_node: "TALK_TO_ME" },
-        "ttm.model": { value: process.env.TTM_MODEL ?? "gpt-4.1-mini", source_node: "TALK_TO_ME" },
+        "ttm.model": { value: process.env.TTM_MODEL ?? defaultModel(), source_node: "TALK_TO_ME" },
         ...(topic ? { "ttm.last_topic": { value: topic, source_node: "TALK_TO_ME" } } : {}),
       },
     },
@@ -537,7 +538,7 @@ export async function compressTtmTranscriptIfNeeded(params: {
       .join("\n")
 
     const raw = await llm.chatJson({
-      model: process.env.TTM_MODEL ?? "gpt-4.1-mini",
+      model: process.env.TTM_MODEL ?? defaultModel(),
       temperature: 0.2,
       response_format: { type: "json_object" },
       messages: [

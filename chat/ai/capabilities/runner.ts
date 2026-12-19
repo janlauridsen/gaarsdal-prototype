@@ -26,6 +26,7 @@ import {
   readTranscriptByKey,
   trimTranscript,
 } from "./shared/transcriptHelpers"
+import { defaultModel } from "../models"
 
 export async function runUnifiedCapability(
   context: AiCapabilityContext,
@@ -345,7 +346,7 @@ export async function runUnifiedCapability(
       if (hasLtmContext) {
         try {
           const raw = await llm.chatJson({
-            model: context.modelOverride ?? process.env.HYPNO_MODEL ?? "gpt-4.1-mini",
+            model: context.modelOverride ?? process.env.HYPNO_MODEL ?? defaultModel(),
             temperature: 0.3,
             response_format: { type: "json_object" },
             messages: [
@@ -428,7 +429,7 @@ export async function runUnifiedCapability(
           arousalScore: arousal.score,
           arousalLevel: arousal.level,
         }),
-        [`${metaPrefix}.model`]: context.modelOverride ?? process.env.HYPNO_MODEL ?? "gpt-4.1-mini",
+        [`${metaPrefix}.model`]: context.modelOverride ?? process.env.HYPNO_MODEL ?? defaultModel(),
         ...(selvrefleksion.state.active || selvrefleksion.state.ctx
           ? buildSelvrefleksionMeta(selvrefleksion.state)
           : {}),

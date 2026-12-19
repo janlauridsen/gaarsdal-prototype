@@ -1,5 +1,6 @@
 import { AiCapability, AiCapabilityContext, AiCapabilityResult, LlmClient } from "../types"
 import { Transition } from "../../kernel/types"
+import { defaultModel } from "../models"
 
 type Turn = { role: "user" | "assistant"; content: string }
 
@@ -123,7 +124,7 @@ async function runClientSupport(
 
   try {
     const raw = await llm.chatJson({
-      model: context.modelOverride ?? process.env.HYPNO_MODEL ?? "gpt-4.1-mini",
+      model: context.modelOverride ?? process.env.HYPNO_MODEL ?? defaultModel(),
       temperature: 0.35,
       response_format: { type: "json_object" },
       messages,
